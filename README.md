@@ -19,6 +19,37 @@
       <sub><strong>Authentication</strong> — Split-screen sign up / sign in with JWT &amp; HttpOnly cookies</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/image.png" alt="MeetBuddy Workspace Dashboard" width="100%" />
+      <br />
+      <sub><strong>Workspace Dashboard</strong> — Fireflies-style command bar, quick actions &amp; Personal Assistant</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/image%20copy.png" alt="MeetBuddy Notifications" width="100%" />
+      <br />
+      <sub><strong>Productivity Notifications</strong> — Real-time transcription alerts &amp; due-task reminders</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/image%20copy%202.png" alt="MeetBuddy Meetings Library" width="100%" />
+      <br />
+      <sub><strong>Meetings Library</strong> — Searchable recordings table, filters &amp; MeetBuddy AI panel</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/image%20copy%203.png" alt="MeetBuddy Meeting Detail & AI Summary" width="100%" />
+      <br />
+      <sub><strong>Meeting Intelligence</strong> — Split-pane Gemini AI summary, AssemblyAI transcript &amp; synced player</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center" valign="top">
+      <img src="docs/screenshots/image%20copy%204.png" alt="MeetBuddy Task Manager" width="60%" />
+      <br />
+      <sub><strong>Task Manager</strong> — Action-item KPIs, AI task extraction &amp; transcript-grounded tasks</sub>
+    </td>
+  </tr>
 </table>
 
 ---
