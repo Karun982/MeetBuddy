@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Bot,
   Briefcase,
   Calendar,
   FolderKanban,
@@ -103,31 +102,7 @@ export function IntegrationsAndRoadmapView({
           </p>
         </div>
 
-        {/* 1. Real-time Meeting Bot */}
-        <section className="rounded-xl border border-[#EAECEF] bg-white p-5">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-3.5">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F4F1FF] text-[#6346FF]">
-                <Bot className="h-5 w-5" />
-              </span>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-semibold text-[#111827]">
-                    Real-time Meeting Bot
-                  </h2>
-                  <span className="rounded-full border border-[#E6E1FF] bg-[#F4F1FF] px-2.5 py-0.5 text-[11px] font-medium text-[#6346FF]">
-                    Coming Soon
-                  </span>
-                </div>
-                <p className="mt-1 text-xs leading-relaxed text-[#6B7280]">
-                  Automatic joining of live meetings is planned so MeetBuddy can attend scheduled calls, capture conversation context, and generate notes automatically without manual uploads.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. External Integrations */}
+        {/* 1. External Integrations */}
         <section className="space-y-3">
           <div className="flex items-center justify-between">
             <div>
