@@ -250,7 +250,7 @@ export function WorkspaceShell({
         }`}
       >
         <aside
-          className={`flex h-full flex-col justify-between overflow-hidden border-r border-[#EAECEF] bg-white py-3 transition-all duration-200 ease-in-out ${
+          className={`flex h-full flex-col justify-between overflow-hidden border-r border-[#EAECEF] bg-white py-3 transition-all duration-200 ease-in-out dark:border-white/[0.08] dark:bg-[#19111C] ${
             sidebarPinned
               ? "w-[220px]"
               : sidebarHovered
@@ -440,8 +440,8 @@ export function WorkspaceShell({
           )}
 
           <div className="flex shrink-0 items-center gap-2">
-            {topActions}
             <NotificationBell onNavigate={onNavigate} />
+            {topActions}
             {onOpenUpload && !topActions ? (
               <button
                 type="button"
@@ -457,7 +457,7 @@ export function WorkspaceShell({
               onClick={(event) => handleLinkClick(event, "/profile")}
               title={`${user.full_name} — Profile & Settings`}
               aria-label="Open profile and settings"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E6E1FF] bg-[#F4F1FF] text-xs font-semibold text-[#6346FF] transition-colors hover:bg-[#EBE5FF]"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#E6E1FF] bg-[#F4F1FF] text-xs font-semibold text-[#6346FF] transition-colors hover:bg-[#EBE5FF]"
             >
               {initials || "MB"}
             </a>
