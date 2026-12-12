@@ -4,13 +4,22 @@
 
 ---
 
-## Screenshots
+## Product Preview
 
-### Landing Page
-![MeetBuddy Landing Page](docs/screenshots/landing-hero.jpg)
-
-### Authentication (Sign Up / Sign In)
-![MeetBuddy Authentication](docs/screenshots/auth-signup.png)
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/landing-hero.jpg" alt="MeetBuddy Landing Page" width="100%" />
+      <br />
+      <sub><strong>Landing Page</strong> — Fireflies-inspired dark twilight hero &amp; animated app orbit</sub>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <img src="docs/screenshots/auth-signup.png" alt="MeetBuddy Authentication" width="100%" />
+      <br />
+      <sub><strong>Authentication</strong> — Split-screen sign up / sign in with JWT &amp; HttpOnly cookies</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
