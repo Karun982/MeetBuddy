@@ -2,67 +2,47 @@
 
 **MeetBuddy** is a full-stack AI meeting intelligence platform inspired by **Fireflies.ai**. It captures live calls or uploaded recordings, transcribes audio with speaker diarization, generates structured Gemini AI summaries, extracts action items, analyzes topics/chapters/speaker insights, provides a per-meeting personal notepad, and delivers in-app productivity notifications.
 
----
-
-## Product Preview
-
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/landing-hero.jpg" alt="MeetBuddy Landing Page" width="100%" />
-      <br />
-      <sub><strong>Landing Page</strong> — Fireflies-inspired dark twilight hero &amp; animated app orbit</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/auth-signup.png" alt="MeetBuddy Authentication" width="100%" />
-      <br />
-      <sub><strong>Authentication</strong> — Split-screen sign up / sign in with JWT &amp; HttpOnly cookies</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/image.png" alt="MeetBuddy Workspace Dashboard" width="100%" />
-      <br />
-      <sub><strong>Workspace Dashboard</strong> — Fireflies-style command bar, quick actions &amp; Personal Assistant</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/image%20copy.png" alt="MeetBuddy Notifications" width="100%" />
-      <br />
-      <sub><strong>Productivity Notifications</strong> — Real-time transcription alerts &amp; due-task reminders</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/image%20copy%202.png" alt="MeetBuddy Meetings Library" width="100%" />
-      <br />
-      <sub><strong>Meetings Library</strong> — Searchable recordings table, filters &amp; MeetBuddy AI panel</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <img src="docs/screenshots/image%20copy%203.png" alt="MeetBuddy Meeting Detail & AI Summary" width="100%" />
-      <br />
-      <sub><strong>Meeting Intelligence</strong> — Split-pane Gemini AI summary, AssemblyAI transcript &amp; synced player</sub>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" align="center" valign="top">
-      <img src="docs/screenshots/image%20copy%204.png" alt="MeetBuddy Task Manager" width="60%" />
-      <br />
-      <sub><strong>Task Manager</strong> — Action-item KPIs, AI task extraction &amp; transcript-grounded tasks</sub>
-    </td>
-  </tr>
-</table>
+![MeetBuddy Landing Page](docs/screenshots/landing-hero.jpg)
 
 ---
 
 ## Key Features
 
-- **Live Meeting Bot & Media Capture:** Dispatch an Attendee bot to Google Meet, Zoom, or Microsoft Teams calls, upload audio/video recordings (`.mp3`, `.wav`, `.mp4`, `.mov`, `.webm`, etc.), or import `.txt`/`.vtt`/`.json` transcripts.
-- **Speaker-Diarized Transcription:** Transcribe recordings via **AssemblyAI** (`universal-2`) or **Groq Whisper** (`whisper-large-v3-turbo`) with FFmpeg audio extraction, live status polling, and an interactive transcript viewer synced with HTTP byte-range media playback.
-- **Gemini AI Summaries & Conversation Intelligence:** Generate structured meeting summaries (`overview`, `key_points`, `detailed_summary`, `decisions`) and 6-section conversation intelligence (**Overview**, **Topics**, **Chapters**, **Key Moments**, **Questions**, and **Speaker Insights**) with SHA-256 transcript fingerprinting and chunk-and-merge support for long transcripts.
-- **AI Action Item Extraction & Task Manager:** Automatically extract tasks, assignees, priorities, and due dates from transcripts with duplicate protection, plus manage global To-Dos at `/tasks`.
-- **Personal Meeting Notepad:** Per-user, per-meeting Markdown notepad with Write/Preview modes, `1000ms` debounced autosave, and `Ctrl/Cmd + S` manual save.
-- **Productivity Notifications:** In-app notification bell and preferences for transcription updates, AI generation events, and idempotent due/overdue task reminders.
-- **Security & Isolation:** `bcrypt` password hashing, 15-min in-memory JWT access tokens, SHA-256 rotating `HttpOnly` refresh cookies, CSRF & rate-limit protection, HTTP security headers, and strict per-user `get_owned_meeting` isolation.
+### Fireflies-Inspired AI Workspace & Command Center
+
+Navigate your entire meeting workspace from a clean dark-first command center with a single-rail hover-expanding sidebar. Search across meetings and transcripts, dispatch a live meeting bot, upload recordings, or review your Personal Assistant status from one place.
+
+![MeetBuddy Workspace Dashboard](docs/screenshots/image.png)
+
+### Live Meeting Bot & Searchable Meetings Library
+
+Dispatch an **Attendee** bot directly to Google Meet, Zoom, or Microsoft Teams calls, or upload audio/video recordings (`.mp3`, `.wav`, `.mp4`, `.mov`, `.webm`) and transcript files (`.txt`, `.vtt`, `.json`). Filter meetings by status, date range, or participant alongside the MeetBuddy AI quick-action panel.
+
+![MeetBuddy Meetings Library](docs/screenshots/image%20copy%202.png)
+
+### Gemini AI Summaries, Conversation Intelligence & Synced Transcripts
+
+Transcribe recordings with **AssemblyAI** (`universal-2` speaker diarization) or **Groq Whisper** (`whisper-large-v3-turbo`), then generate **Google Gemini 3.5 Flash-Lite** summaries (`Overview`, `Key Points`, `Detailed Summary`, `Decisions Made`) and 6-section Conversation Intelligence (**Overview**, **Topics**, **Chapters**, **Key Moments**, **Questions**, and **Speaker Insights**). Every timestamp and excerpt stays synchronized with the docked media player, paired with a personal Markdown **Notepad** with debounced autosave.
+
+![MeetBuddy Meeting Detail & Intelligence](docs/screenshots/image%20copy%203.png)
+
+### AI Action Item Extraction & Task Manager
+
+Automatically extract action items, assignees, priorities, and deadlines grounded in your meeting transcripts, or create manual tasks. Track `Total`, `Pending`, `In Progress`, and `Completed` commitments across all meetings in the centralized `/tasks` dashboard.
+
+![MeetBuddy Task Manager](docs/screenshots/image%20copy%204.png)
+
+### Real-Time Productivity Notifications
+
+Receive instant in-app alerts for completed or failed transcriptions, newly generated AI summaries and intelligence reports, extracted action items, and idempotent due/overdue task reminders—configurable from `/settings`.
+
+![MeetBuddy Notifications](docs/screenshots/image%20copy.png)
+
+### Secure Split-Screen Authentication & Ownership Isolation
+
+Protect every workspace with **`bcrypt`** password hashing, short-lived in-memory JWT access tokens, SHA-256 rotating `HttpOnly` refresh cookies, CSRF and rate-limit protection, HTTP security headers, and strict per-user ownership isolation across all API routes.
+
+![MeetBuddy Authentication](docs/screenshots/auth-signup.png)
 
 ---
 
