@@ -23,6 +23,43 @@
 
 ---
 
+## Key Features
+
+- **Live Meeting Bot & Media Capture:** Dispatch an Attendee bot to Google Meet, Zoom, or Microsoft Teams calls, upload audio/video recordings (`.mp3`, `.wav`, `.mp4`, `.mov`, `.webm`, etc.), or import `.txt`/`.vtt`/`.json` transcripts.
+- **Speaker-Diarized Transcription:** Transcribe recordings via **AssemblyAI** (`universal-2`) or **Groq Whisper** (`whisper-large-v3-turbo`) with FFmpeg audio extraction, live status polling, and an interactive transcript viewer synced with HTTP byte-range media playback.
+- **Gemini AI Summaries & Conversation Intelligence:** Generate structured meeting summaries (`overview`, `key_points`, `detailed_summary`, `decisions`) and 6-section conversation intelligence (**Overview**, **Topics**, **Chapters**, **Key Moments**, **Questions**, and **Speaker Insights**) with SHA-256 transcript fingerprinting and chunk-and-merge support for long transcripts.
+- **AI Action Item Extraction & Task Manager:** Automatically extract tasks, assignees, priorities, and due dates from transcripts with duplicate protection, plus manage global To-Dos at `/tasks`.
+- **Personal Meeting Notepad:** Per-user, per-meeting Markdown notepad with Write/Preview modes, `1000ms` debounced autosave, and `Ctrl/Cmd + S` manual save.
+- **Productivity Notifications:** In-app notification bell and preferences for transcription updates, AI generation events, and idempotent due/overdue task reminders.
+- **Security & Isolation:** `bcrypt` password hashing, 15-min in-memory JWT access tokens, SHA-256 rotating `HttpOnly` refresh cookies, CSRF & rate-limit protection, HTTP security headers, and strict per-user `get_owned_meeting` isolation.
+
+---
+
+## Architecture & End-to-End Flow
+
+MeetBuddy is structured as a **FastAPI Modular Monolith** paired with a **Next.js (App Router) + TypeScript** frontend:
+
+```mermaid
+flowchart LR
+    U[User / Browser] -->|JWT + HttpOnly Cookie| FE[Next.js Frontend]
+    FE -->|REST API /api/v1| BE[FastAPI Modular Monolith]
+    BE -->|Join / Sync Bot| ATT[Attendee Bot API]
+    BE -->|Extract Audio| FF[FFmpeg]
+    FF -->|Audio Stream| STT[AssemblyAI / Groq Whisper]
+    STT -->|Transcript Segments| DB[(SQLite + SQLAlchemy)]
+    DB -->|Grounded Transcript| GEM[Google Gemini 3.5 Flash-Lite]
+    GEM -->|Summary, Intelligence & Tasks| DB
+    DB -->|Real-Time UI & Alerts| FE
+```
+
+1. **Authenticate:** Users register or sign in via `/register` or `/login`. FastAPI issues a short-lived JWT access token (held in React memory) and a rotating `HttpOnly` refresh cookie stored as a SHA-256 hash in SQLite.
+2. **Capture:** From `/dashboard` or `/meetings`, users either upload an audio/video file, paste/import a transcript, or send the **Attendee Live Bot** to a Google Meet / Zoom / Teams link.
+3. **Transcribe:** Recordings are preprocessed with FFmpeg (when needed) and transcribed via AssemblyAI or Groq Whisper into timestamped, speaker-labeled `TranscriptSegment` rows.
+4. **Analyze with Gemini:** On `/meetings/[id]`, users generate structured AI Summaries, 6-section Conversation Intelligence, and extracted Action Items—all grounded in the stored transcript.
+5. **Track & Review:** Playback in the docked media player stays synchronized with transcript segments and chapters, while personal notes autosave in the **Notepad** tab and due-task reminders surface in the **Notification Bell** and `/tasks`.
+
+---
+
 ## Technology Stack
 
 | Layer | Technologies |
