@@ -23,20 +23,6 @@
 
 ---
 
-## Key Features & Completed Phases
-
-- **Phase 1 — Foundation & Landing Page:** Dark-first Fireflies-inspired landing page (`DM Sans` + `Inter`), FastAPI Modular Monolith (`/api/v1`), centralized Next.js ↔ FastAPI client, `/dev/health` connectivity checker, and SQLite + SQLAlchemy 2.0 + Alembic infrastructure.
-- **Phase 2 — Authentication & User Management:** End-to-end authentication using **`bcrypt`** password hashing (cost 12), **short-lived JWT access tokens** (15 min, kept in React memory only), **SHA-256-hashed rotating refresh tokens** stored in SQLite (`user_sessions`) and delivered via **`HttpOnly` cookies**, CSRF protection, sliding-window rate limiting on `/auth/login` & `/auth/register`, user profile management (`/profile`), and `<ProtectedRoute>` / `<GuestOnlyRoute>` guards.
-- **Phase 3 — Meeting Management & Dashboard:** Protected workspace (`/dashboard`, `/meetings`, `/meetings/[id]`) with a single-rail hover-expanding sidebar, real-time per-user KPIs (`GET /api/v1/meetings/stats`), drag-and-drop audio/video recording upload (`POST /api/v1/meetings/upload`), HTTP byte-range media streaming (`GET /api/v1/meetings/{id}/media`), metadata editing, transactional deletion with disk cleanup, and strict per-user ownership isolation.
-- **Phase 4 — Transcription & Live Meeting Bot:** Modular Speech-to-Text pipeline supporting **Groq Whisper** (`whisper-large-v3-turbo`), **AssemblyAI** (`universal-2` with speaker diarization), and **Attendee Live Meeting Bot** (`POST /api/v1/meetings/join-bot`, `sync-bot`, `leave-bot` for Google Meet, Zoom, and Microsoft Teams), plus FFmpeg media preprocessing and an interactive transcript viewer synced with the media player.
-- **Phase 5 — AI-Powered Meeting Summarization:** Structured summarization powered by **Google Gemini 3.5 Flash-Lite** (`gemini-3.5-flash-lite`) via the official `google-genai` Python SDK (`overview`, `detailed_summary`, `key_points`, `decisions`) with Pydantic validation and in-place regeneration.
-- **Phase 6 — Action Item Detection & Task Management:** AI action item extraction with relative deadline resolution, assignee mapping, duplicate protection, manual task CRUD, multi-criteria filtering, and a centralized Task Manager (`/tasks`).
-- **Phase 7 — Topic & Conversation Intelligence:** Normalized multi-table conversation intelligence (`0007_create_conversation_intelligence_tables.py`) covering **Overview**, **Topics**, **Chapters**, **Key Moments**, **Questions & Resolutions**, and **Speaker Insights**, with SHA-256 transcript fingerprinting, chunk-and-merge long-transcript processing, deterministic speaking-time analytics, and clickable timestamp navigation.
-- **Phase 8 — Personal Meeting Notepad:** Per-user, per-meeting personal notepad (`0008_create_meeting_notes_table.py`, `UNIQUE(meeting_id, user_id)`) with plain text + Markdown formatting, Write/Preview toggle, `1000ms` debounced autosave, `Ctrl/Cmd + S` manual save, and unsaved-change protection.
-- **Phase 9 — Notifications & Productivity:** In-app notifications (`0009_create_notifications_tables.py`) for transcription completion/failure, AI summary/intelligence generation, extracted action items, and idempotent due/overdue task reminders (`POST /api/v1/notifications/sync-reminders`), complete with a header notification bell and preference toggles in `/settings`.
-
----
-
 ## Technology Stack
 
 | Layer | Technologies |
@@ -136,6 +122,16 @@ npm run dev
 - Task Manager: `http://localhost:3000/tasks`
 - Integrations: `http://localhost:3000/integrations`
 - Profile & Settings: `http://localhost:3000/profile`, `http://localhost:3000/settings`
+
+### Docker Deployment (Production / Staging)
+
+```bash
+# 1. Configure backend/.env (set ENVIRONMENT=production, COOKIE_SECURE=true, and a strong JWT_SECRET_KEY)
+cp backend/.env.example backend/.env
+
+# 2. Build and start both services with persistent SQLite & media volumes
+docker compose up --build -d
+```
 
 ---
 

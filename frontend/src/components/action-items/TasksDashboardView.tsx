@@ -61,6 +61,8 @@ export interface TasksDashboardContentProps {
   onMeetingFilterChange: (meetingId: string) => void;
   onResetFilters: () => void;
   onOpenCreateModal: () => void;
+  selectedExtractMeetingId?: string;
+  onSelectExtractMeetingId?: (meetingId: string) => void;
   onExtractFromMeeting?: (meetingId: string) => Promise<void>;
   onEditItem: (item: ActionItem) => void;
   onStatusChange: (taskId: string, nextStatus: ActionItemStatus) => Promise<void>;
@@ -98,6 +100,8 @@ export function TasksDashboardContent({
   onMeetingFilterChange,
   onResetFilters,
   onOpenCreateModal,
+  selectedExtractMeetingId = "",
+  onSelectExtractMeetingId,
   onExtractFromMeeting,
   onEditItem,
   onStatusChange,
@@ -105,7 +109,6 @@ export function TasksDashboardContent({
   onNavigateMeeting,
   onRetry,
 }: TasksDashboardContentProps) {
-  const [selectedExtractMeetingId, setSelectedExtractMeetingId] = useState("");
   const activeExtractMeetingId =
     selectedExtractMeetingId || filters.meetingId || meetings[0]?.id || "";
 
@@ -173,7 +176,7 @@ export function TasksDashboardContent({
                 aria-label="Select meeting for AI task extraction"
                 value={activeExtractMeetingId}
                 disabled={isExtracting}
-                onChange={(e) => setSelectedExtractMeetingId(e.target.value)}
+                onChange={(e) => onSelectExtractMeetingId?.(e.target.value)}
                 className="h-8 max-w-[200px] rounded-lg border border-[#EAECEF] bg-white px-2.5 text-xs text-[#374151] focus:border-[#6346FF] focus:outline-none disabled:opacity-60"
               >
                 {meetings.map((m) => (
@@ -549,6 +552,7 @@ export function TasksDashboardView({
 }: TasksDashboardViewProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<ActionItem | null>(null);
+  const [selectedExtractMeetingId, setSelectedExtractMeetingId] = useState("");
 
   const handleOpenCreate = () => {
     setEditingItem(null);
@@ -595,6 +599,8 @@ export function TasksDashboardView({
         onMeetingFilterChange={onMeetingFilterChange}
         onResetFilters={onResetFilters}
         onOpenCreateModal={handleOpenCreate}
+        selectedExtractMeetingId={selectedExtractMeetingId}
+        onSelectExtractMeetingId={setSelectedExtractMeetingId}
         onExtractFromMeeting={onExtractFromMeeting}
         onEditItem={handleOpenEdit}
         onStatusChange={onStatusChange}

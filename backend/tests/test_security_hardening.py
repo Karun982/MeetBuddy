@@ -51,3 +51,12 @@ def test_login_rate_limit_blocks_excessive_bursts() -> None:
         assert blocked.json()["error"]["code"] == "RATE_LIMIT_EXCEEDED"
     finally:
         clear_auth_rate_limits()
+
+
+def test_security_headers_attached_on_api_responses() -> None:
+    client = TestClient(app)
+    resp = client.get("/api/v1/health")
+    assert resp.status_code == 200
+    assert resp.headers.get("x-content-type-options") == "nosniff"
+    assert resp.headers.get("x-frame-options") == "DENY"
+    assert resp.headers.get("referrer-policy") == "strict-origin-when-cross-origin"

@@ -116,6 +116,11 @@ class Settings(BaseSettings):
             return cleaned
         return _EPHEMERAL_DEV_JWT_SECRET
 
+    @property
+    def has_explicit_jwt_secret(self) -> bool:
+        """True when a persistent JWT signing key was explicitly configured."""
+        return self.JWT_SECRET_KEY != _EPHEMERAL_DEV_JWT_SECRET
+
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def parse_cors_origins(cls, value: Any) -> List[str]:

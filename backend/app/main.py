@@ -12,7 +12,7 @@ How to run locally (from inside the `backend/` folder):
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.router import api_router
@@ -48,7 +48,10 @@ def _ensure_default_workspace_seeded() -> None:
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
-    _ensure_default_workspace_seeded()
+    # Only auto-seed the demo workspace in local development so staging/prod
+    # never exposes a predictable demo password.
+    if settings.ENVIRONMENT.lower() == "development":
+        _ensure_default_workspace_seeded()
     yield
 
 
@@ -58,14 +61,29 @@ def create_application() -> FastAPI:
     configure_logging()
     logger = get_logger(__name__)
 
+    if settings.ENVIRONMENT.lower() != "development" and not settings.has_explicit_jwt_secret:
+        raise RuntimeError(
+            "JWT_SECRET_KEY must be configured in environment variables when ENVIRONMENT != 'development'."
+        )
+
     application = FastAPI(
         title=settings.APP_NAME,
         version=settings.APP_VERSION,
         description="AI-powered meeting intelligence platform API.",
-        docs_url="/docs",
-        redoc_url="/redoc",
+        docs_url="/docs" if settings.DEBUG else None,
+        redoc_url="/redoc" if settings.DEBUG else None,
         lifespan=_lifespan,
     )
+
+    @application.middleware("http")
+    async def add_security_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault(
+            "Referrer-Policy", "strict-origin-when-cross-origin"
+        )
+        return response
 
     # Configure CORS (Cross-Origin Resource Sharing) so our Next.js/Vite frontend
     # running locally is permitted by the browser to call FastAPI on port 8000.
