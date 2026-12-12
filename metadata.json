@@ -1,0 +1,6 @@
+{
+  "name": "MeetBuddy",
+  "description": "AI-powered meeting intelligence platform for transcribing, summarizing, and searching team conversations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

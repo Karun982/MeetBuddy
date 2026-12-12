@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/*
+ * Global design tokens and base typography for MeetBuddy.
+ * Visual language matches the Fireflies.ai reference screenshots:
+ * - Deep cosmic navy hero & metric bands (#0C0628)
+ * - Pure white product showcase & proof bands (#FFFFFF)
+ * - Electric violet primary actions (#7356FF / #6E56CF)
+ */
+@theme inline {
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+}
+
+/* Subtle cosmic starfield background used in the Hero and final CTA banner */
+.meetbuddy-starfield {
+  background-color: #0c0628;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 28% 68%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 44% 16%, rgba(196, 181, 253, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 64% 78%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 82% 28%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 62%, rgba(196, 181, 253, 0.45) 50%, transparent 100%),
+    radial-gradient(circle at 78% 36%, rgba(115, 86, 255, 0.24), transparent 52%),
+    radial-gradient(circle at 20% 82%, rgba(88, 60, 210, 0.18), transparent 48%);
+}
+
+/* Fireflies.ai starry twilight indigo-to-sunset-magenta hero sky gradient */
+.fireflies-hero-sky {
+  background-color: #000000;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 14%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 18% 28%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 26% 10%, rgba(196, 181, 253, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 39% 22%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 54% 8%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+    radial-gradient(1px 1px at 67% 20%, rgba(196, 181, 253, 0.65) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 79% 12%, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1px 1px at 91% 26%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(ellipse 75% 24% at 72% 40%, rgba(196, 86, 98, 0.45) 0%, transparent 72%),
+    radial-gradient(ellipse 85% 28% at 35% 42%, rgba(132, 54, 126, 0.48) 0%, transparent 75%),
+    linear-gradient(180deg, #0d1a4b 0%, #192a6a 20%, #342663 34%, #682f5c 44%, #180b2a 56%, #000000 84%);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes wordBlurIn {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+/* Fireflies.ai full-bleed grainy emerald-green Enterprise Security band */
+.fireflies-security-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #000000;
+  background-image:
+    radial-gradient(ellipse 95% 65% at 62% 52%, rgba(25, 130, 96, 0.56) 0%, rgba(11, 68, 49, 0.36) 48%, rgba(0, 0, 0, 0) 80%),
+    linear-gradient(180deg, #000000 0%, #06281d 28%, #0d4b37 52%, #052118 76%, #000000 100%);
+}
+
+.fireflies-security-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fireflies.ai "Work, Handled." dusk plum-to-cobalt vertical gradient with subtle grain */
+.fireflies-dusk-card {
+  position: relative;
+  overflow: hidden;
+  background-color: #0c0618;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% 105%, rgba(45, 92, 232, 0.58) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 45% at 50% 52%, rgba(92, 42, 136, 0.36) 0%, transparent 70%),
+    linear-gradient(180deg, #090412 0%, #1c0c30 34%, #2d2666 66%, #2440a8 100%);
+}
+
+.fireflies-dusk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Refined Fireflies-style Neutral Charcoal Dark Theme */
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #111114;
+  color: #fafafa;
+}
+
+html.dark .bg-\[\#FAFAFC\] {
+  background-color: #111114 !important;
+}
+
+html.dark aside {
+  background-color: #141418 !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-white\/90 {
+  background-color: #171819 !important;
+}
+
+html.dark header.bg-white\/90 {
+  background-color: rgba(17, 17, 20, 0.9) !important;
+}
+
+html.dark .bg-\[\#F5F6F8\],
+html.dark .bg-\[\#F9FAFB\],
+html.dark .bg-\[\#F3F4F6\],
+html.dark .bg-\[\#FAF8FF\],
+html.dark .bg-\[\#FDFCFF\],
+html.dark .bg-\[\#FAFCFF\],
+html.dark .bg-\[\#F7FEFA\] {
+  background-color: #222126 !important;
+}
+
+/* Semantic translucent surfaces in dark mode */
+html.dark .bg-\[\#F4F1FF\],
+html.dark .bg-\[\#F4F1FF\]\/80,
+html.dark .bg-\[\#F4F1FF\]\/60 {
+  background-color: rgba(110, 86, 207, 0.16) !important;
+}
+
+html.dark .bg-\[\#EFF6FF\] {
+  background-color: rgba(59, 130, 246, 0.14) !important;
+}
+
+html.dark .bg-\[\#ECFDF5\],
+html.dark .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+html.dark .bg-\[\#FFFBEB\],
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+html.dark .bg-\[\#FFF7ED\] {
+  background-color: rgba(249, 115, 22, 0.14) !important;
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+
+html.dark .bg-gradient-to-br {
+  background-image: radial-gradient(circle at top right, rgba(110, 86, 207, 0.14), transparent 55%), linear-gradient(180deg, #1d1c21 0%, #19181c 100%) !important;
+}
+
+html.dark .border-\[\#EAECEF\],
+html.dark .border-\[\#F1F2F6\],
+html.dark .border-\[\#E5E7EB\],
+html.dark .border-\[\#E8E3FF\],
+html.dark .border-\[\#E6E1FF\],
+html.dark .border-\[\#EAE6DF\],
+html.dark .border-\[\#DBEAFE\],
+html.dark .border-\[\#D1FAE5\] {
+  border-color: #2a292e !important;
+}
+
+html.dark .ring-\[\#E6E1FF\],
+html.dark .ring-\[\#DBEAFE\],
+html.dark .ring-\[\#D1FAE5\] {
+  --tw-ring-color: #323038 !important;
+}
+
+html.dark .divide-\[\#F1F2F6\] > :not(:last-child),
+html.dark .divide-\[\#EAECEF\] > :not(:last-child) {
+  border-color: #2a292e !important;
+}
+
+html.dark .text-\[\#111827\] {
+  color: #f5f5f7 !important;
+}
+
+html.dark .text-\[\#374151\] {
+  color: #e4e4e7 !important;
+}
+
+html.dark .text-\[\#4B5563\] {
+  color: #b4b2bc !important;
+}
+
+html.dark .text-\[\#6B7280\],
+html.dark .text-\[\#9CA3AF\] {
+  color: #8b8994 !important;
+}
+
+html.dark .text-\[\#6346FF\] {
+  color: #a78bfa !important;
+}
+
+html.dark .text-\[\#1D4ED8\],
+html.dark .text-\[\#2563EB\] {
+  color: #60a5fa !important;
+}
+
+html.dark .text-red-800 {
+  color: #fca5a5 !important;
+}
+
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+  background-color: #161519 !important;
+  border-color: #2d2c33 !important;
+  color: #f5f5f7 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #6e6c75 !important;
+}
+
+html.dark .hover\:bg-\[\#F5F6F8\]:hover,
+html.dark .hover\:bg-\[\#FAFAFC\]:hover,
+html.dark .hover\:bg-\[\#F3F4F6\]:hover,
+html.dark .hover\:bg-\[\#FDFCFF\]:hover,
+html.dark .hover\:bg-\[\#FAFCFF\]:hover,
+html.dark .hover\:bg-\[\#F7FEFA\]:hover {
+  background-color: #26252b !important;
+}

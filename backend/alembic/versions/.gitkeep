@@ -1,0 +1,1 @@
+# Keeps the Alembic migrations directory tracked in Git until the first migration is generated.

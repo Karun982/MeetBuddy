@@ -1,0 +1,6 @@
+{
+  "watch": ["next.config.ts", "postcss.config.mjs", "src"],
+  "ext": "ts,tsx,css,json",
+  "ignore": [".next/**", "node_modules/**"],
+  "exec": "next dev --port 3000"
+}

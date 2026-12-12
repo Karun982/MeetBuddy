@@ -1,0 +1,26 @@
+# Core web framework and ASGI server
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+# Required by FastAPI to parse multipart/form-data requests (`UploadFile` & `Form`)
+python-multipart==0.0.20
+
+# Data validation and environment-based settings
+pydantic==2.10.4
+pydantic-settings==2.7.1
+email-validator==2.2.0
+python-dotenv==1.0.1
+
+# Database ORM and migrations
+sqlalchemy==2.0.36
+alembic==1.14.0
+
+# Authentication security (Phase 2: bcrypt password hashing + JWT access tokens)
+bcrypt==4.2.1
+PyJWT==2.10.1
+
+# AI Summarization (Phase 5: official Google Gen AI SDK for Gemini)
+google-genai>=1.16.0
+
+# Automated API & authentication testing
+pytest==8.3.4
+httpx==0.28.1

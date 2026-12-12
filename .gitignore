@@ -1,0 +1,51 @@
+# Node / Next.js / Frontend
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+build/
+dist/
+coverage/
+
+# Python / FastAPI / Backend
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+backend/venv/
+backend/.venv/
+.pytest_cache/
+
+# SQLite local database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# AI Studio metadata
+.aistudio/
+
+# Uploaded meeting media files & temporary FFmpeg extraction files (keep folders via .gitkeep)
+backend/storage/meetings/audio/*
+backend/storage/meetings/video/*
+backend/storage/tmp/*
+!backend/storage/meetings/audio/.gitkeep
+!backend/storage/meetings/video/.gitkeep
+!backend/storage/tmp/.gitkeep
+
+# Environment files & secrets (never commit real .env files!)
+.env
+.env.*
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.local.example
+
+# OS & logs
+.DS_Store
+*.log
