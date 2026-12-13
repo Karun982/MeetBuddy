@@ -1,6 +1,0 @@
-{
-  "watch": ["vite.config.ts", "index.html", "src", "frontend/src"],
-  "ext": "ts,tsx,css,html",
-  "ignore": ["dist/**", "node_modules/**", "frontend/.next/**"],
-  "exec": "vite --port=3000 --host=0.0.0.0"
-}
