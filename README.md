@@ -204,7 +204,7 @@ You can try the app without speech-to-text keys by using demo data or uploading 
 `demo@meetbuddy.ai` / `MeetBuddyDemo123`
 
 > [!WARNING]
-> The backend creates this account on startup when `ENVIRONMENT=development`, which is the template default. Set `ENVIRONMENT=production` on any server others can reach, and do not run `app.seed` there. Set `SEED_DEMO_PASSWORD` before seeding to use a different password. Changing these does not remove an account that already exists.
+> The backend creates this account on startup when `ENVIRONMENT=development`, which is the template default. Set `ENVIRONMENT=production` on any server others can reach. To enable the demo account on a deployed site, set `SEED_DEMO_DATA=true` **and** `SEED_DEMO_PASSWORD=<your-chosen-password>` in the backend environment (e.g. Render env vars) and restart the service; without an explicit password it is never seeded outside development. Changing these does not remove an account that already exists.
 
 <details>
 <summary><b>Troubleshooting</b></summary>

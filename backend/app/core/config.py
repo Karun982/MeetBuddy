@@ -34,6 +34,7 @@ class Settings(BaseSettings):
     APP_VERSION: str = "0.1.0"
     ENVIRONMENT: str = "development"
     DEBUG: bool = True
+    SEED_DEMO_DATA: bool = False
     LOG_LEVEL: str = "INFO"
 
     # API versioning prefix so future breaking changes can live under /api/v2

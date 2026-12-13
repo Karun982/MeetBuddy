@@ -10,6 +10,7 @@ How to run locally (from inside the `backend/` folder):
     uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 """
 
+import os
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -49,9 +50,14 @@ def _ensure_default_workspace_seeded() -> None:
 
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
-    # Only auto-seed the demo workspace in local development so staging/prod
-    # never exposes a predictable demo password.
-    if settings.ENVIRONMENT.lower() == "development":
+    # Auto-seed the demo workspace in development, or in any environment when
+    # SEED_DEMO_DATA=true is explicitly set together with a chosen
+    # SEED_DEMO_PASSWORD (e.g. a deployed demo). Without an explicit password
+    # the predictable dev default is never seeded outside development.
+    should_seed = settings.ENVIRONMENT.lower() == "development" or (
+        settings.SEED_DEMO_DATA and bool(os.getenv("SEED_DEMO_PASSWORD", "").strip())
+    )
+    if should_seed:
         _ensure_default_workspace_seeded()
     yield
 

@@ -26,6 +26,10 @@ services:
         value: /var/data/tmp
       - key: JWT_SECRET_KEY
         generateValue: true
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: SEED_DEMO_PASSWORD
+        sync: false
       - key: CORS_ORIGINS
         sync: false
       - key: GEMINI_API_KEY
