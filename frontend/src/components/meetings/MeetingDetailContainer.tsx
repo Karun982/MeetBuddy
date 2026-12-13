@@ -558,19 +558,32 @@ export function MeetingDetailContainer({
         );
         if (cancelled) return;
 
-        setTranscriptionStatus(nextStatus);
-
         if (nextStatus.status === "completed") {
+          // Fetch the full transcript BEFORE updating `transcriptionStatus` to
+          // `"completed"`, otherwise changing `activeStatus` triggers the effect
+          // cleanup (`cancelled = true`) and skips `setTranscript(...)`.
           const fullTranscript = await withFreshToken((token) =>
             fetchMeetingTranscript(meetingId, token)
           );
           if (!cancelled) {
+            setTranscriptionStatus(nextStatus);
             setTranscript(fullTranscript);
             setTranscriptionError(null);
+            setMeeting((prev) =>
+              prev
+                ? {
+                    ...prev,
+                    status: "completed",
+                    duration: nextStatus.duration ?? prev.duration,
+                  }
+                : prev
+            );
             await Promise.all([loadSavedSummary(), loadSavedIntelligence()]);
           }
           return;
         }
+
+        setTranscriptionStatus(nextStatus);
 
         if (nextStatus.status === "failed" || nextStatus.status === "none") {
           return;
