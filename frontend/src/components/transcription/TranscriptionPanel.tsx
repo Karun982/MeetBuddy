@@ -7,7 +7,9 @@ import {
   ChevronDown,
   ChevronUp,
   Copy,
+  Download,
   FileCode2,
+  FileDown,
   FileText,
   Info,
   Loader2,
@@ -43,6 +45,10 @@ import {
   splitTextWithHighlights,
   stepMatchIndex,
 } from "./transcriptSync";
+import {
+  exportTranscript,
+  TranscriptExportFormat,
+} from "./exportTranscript";
 
 export type TranscriptDisplayMode = "with_speakers" | "without_speakers";
 
@@ -144,6 +150,8 @@ export function TranscriptionPanel({
   const [searchQuery, setSearchQuery] = useState("");
   const [activeMatchIdx, setActiveMatchIdx] = useState<number>(-1);
   const [copied, setCopied] = useState(false);
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const exportMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Direct transcript paste / upload state (Milestone C)
   const [importDrawerOpen, setImportDrawerOpen] = useState(false);
@@ -165,6 +173,27 @@ export function TranscriptionPanel({
       setSearchQuery(externalSearchRequest.query.trim());
     }
   }, [externalSearchRequest]);
+
+  useEffect(() => {
+    if (!exportMenuOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        exportMenuRef.current &&
+        !exportMenuRef.current.contains(event.target as Node)
+      ) {
+        setExportMenuOpen(false);
+      }
+    };
+    const handleEscape = (event: globalThis.KeyboardEvent) => {
+      if (event.key === "Escape") setExportMenuOpen(false);
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [exportMenuOpen]);
 
   // Sync default provider selector with the meeting's existing STT provider
   useEffect(() => {
@@ -585,6 +614,18 @@ export function TranscriptionPanel({
     }
   };
 
+  const handleExportTranscript = (format: TranscriptExportFormat) => {
+    if (!transcript) return;
+    setExportMenuOpen(false);
+    exportTranscript(format, {
+      meeting,
+      transcript,
+      segments: syntheticSegments,
+      includeSpeakerLabels:
+        displayMode === "with_speakers" && transcript.has_speaker_labels,
+    });
+  };
+
   const renderHighlightedText = (segment: TranscriptSegment) => {
     const trimmed = searchQuery.trim();
     if (!trimmed) {
@@ -717,6 +758,57 @@ export function TranscriptionPanel({
                   </>
                 )}
               </button>
+            ) : null}
+
+            {hasTranscriptContent && transcript ? (
+              <div ref={exportMenuRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  aria-haspopup="menu"
+                  aria-expanded={exportMenuOpen}
+                  onClick={() => setExportMenuOpen((prev) => !prev)}
+                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#EAECEF] bg-white px-2.5 text-xs font-medium text-[#374151] transition-colors hover:bg-[#F5F6F8] whitespace-nowrap cursor-pointer"
+                >
+                  <Download className="h-3.5 w-3.5 text-[#6B7280]" />
+                  <span>Export</span>
+                  <ChevronDown className="h-3.5 w-3.5 text-[#6B7280]" />
+                </button>
+                {exportMenuOpen ? (
+                  <div
+                    role="menu"
+                    aria-label="Export transcript"
+                    className="absolute right-0 top-full z-20 mt-1.5 w-44 rounded-lg border border-[#EAECEF] bg-white p-1 shadow-lg"
+                  >
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleExportTranscript("pdf")}
+                      className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium text-[#374151] transition-colors hover:bg-[#F5F6F8] cursor-pointer"
+                    >
+                      <FileDown className="h-3.5 w-3.5 text-[#6B7280]" />
+                      <span>Export as PDF</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleExportTranscript("md")}
+                      className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium text-[#374151] transition-colors hover:bg-[#F5F6F8] cursor-pointer"
+                    >
+                      <FileCode2 className="h-3.5 w-3.5 text-[#6B7280]" />
+                      <span>Export as Markdown</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => handleExportTranscript("txt")}
+                      className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs font-medium text-[#374151] transition-colors hover:bg-[#F5F6F8] cursor-pointer"
+                    >
+                      <FileText className="h-3.5 w-3.5 text-[#6B7280]" />
+                      <span>Export as TXT</span>
+                    </button>
+                  </div>
+                ) : null}
+              </div>
             ) : null}
           </div>
         </div>
