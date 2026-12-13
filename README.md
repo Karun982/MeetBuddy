@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <a href="https://meet-buddy-seven.vercel.app"><b>🚀 Live Demo</b></a>
+</p>
+
+<p align="center">
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
@@ -15,7 +19,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/landing-hero.jpg" alt="MeetBuddy landing page" width="100%" />
+  <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/landing-hero.jpg" alt="MeetBuddy landing page" width="100%" />
 </p>
 
 MeetBuddy is a full-stack meeting intelligence platform inspired by **Fireflies.ai**. It captures live calls or uploaded recordings, transcribes audio with speaker diarization, generates structured **Gemini** summaries, extracts action items, analyzes topics, chapters and speakers, keeps a personal notepad per meeting, and delivers in-app productivity notifications.
@@ -27,16 +31,13 @@ MeetBuddy is a full-stack meeting intelligence platform inspired by **Fireflies.
 - [Features](#features)
 - [Architecture](#architecture)
 - [Tech Stack](#tech-stack)
-- [Quick Start](#quick-start)
-- [Detailed Setup](#detailed-setup)
-- [Running Locally](#running-locally)
-- [Database](#database)
+- [Getting Started](#getting-started)
 - [API Overview](#api-overview)
 - [Security](#security)
+- [Privacy and Consent](#privacy-and-consent)
 - [Testing](#testing)
 - [Deployment](#deployment)
 - [Documentation](#documentation)
-- [Assumptions and Notes](#assumptions-and-notes)
 
 ---
 
@@ -59,7 +60,7 @@ MeetBuddy is a full-stack meeting intelligence platform inspired by **Fireflies.
 Navigate the whole workspace from a clean command center with a single-rail, hover-expanding sidebar. Search across meetings and transcripts, dispatch a live meeting bot, upload recordings, or check your Personal Assistant status from one place.
 
 <p align="center">
-  <img src="docs/screenshots/image.png" alt="MeetBuddy workspace dashboard" width="92%" />
+  <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/image.png" alt="MeetBuddy workspace dashboard" width="92%" />
   <br/><sub><i>Workspace dashboard and command center</i></sub>
 </p>
 
@@ -68,7 +69,7 @@ Navigate the whole workspace from a clean command center with a single-rail, hov
 Dispatch an **Attendee** bot to Google Meet, Zoom or Microsoft Teams calls, or upload recordings (`.mp3`, `.wav`, `.mp4`, `.mov`, `.webm`) and transcript files (`.txt`, `.vtt`, `.json`). Filter meetings by status, date range or participant, alongside the MeetBuddy AI quick-action panel.
 
 <p align="center">
-  <img src="docs/screenshots/image%20copy%202.png" alt="MeetBuddy meetings library" width="92%" />
+  <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/image%20copy%202.png" alt="MeetBuddy meetings library" width="92%" />
   <br/><sub><i>Meetings library with filters and quick actions</i></sub>
 </p>
 
@@ -77,7 +78,7 @@ Dispatch an **Attendee** bot to Google Meet, Zoom or Microsoft Teams calls, or u
 Transcribe with **AssemblyAI** (`universal-2` diarization) or **Groq Whisper** (`whisper-large-v3-turbo`), then generate **Gemini 3.5 Flash-Lite** summaries and a 6-section Conversation Intelligence report. Every timestamp and excerpt stays synchronized with the docked media player, next to a personal Markdown **Notepad**.
 
 <p align="center">
-  <img src="docs/screenshots/image%20copy%203.png" alt="MeetBuddy meeting detail and intelligence" width="92%" />
+  <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/image%20copy%203.png" alt="MeetBuddy meeting detail and intelligence" width="92%" />
   <br/><sub><i>Meeting detail with synced transcript, intelligence and notepad</i></sub>
 </p>
 
@@ -86,7 +87,7 @@ Transcribe with **AssemblyAI** (`universal-2` diarization) or **Groq Whisper** (
 Extract action items, assignees, priorities and deadlines grounded in the transcript, or create tasks manually. Track `Total`, `Pending`, `In Progress` and `Completed` commitments across all meetings in the central `/tasks` dashboard.
 
 <p align="center">
-  <img src="docs/screenshots/image%20copy%204.png" alt="MeetBuddy task manager" width="92%" />
+  <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/image%20copy%204.png" alt="MeetBuddy task manager" width="92%" />
   <br/><sub><i>Task manager across all meetings</i></sub>
 </p>
 
@@ -95,7 +96,7 @@ Extract action items, assignees, priorities and deadlines grounded in the transc
 Get instant in-app alerts for completed or failed transcriptions, new summaries and intelligence reports, extracted action items, and idempotent due/overdue task reminders. Configure them from `/settings`.
 
 <p align="center">
-  <img src="docs/screenshots/image%20copy.png" alt="MeetBuddy notifications" width="92%" />
+  <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/image%20copy.png" alt="MeetBuddy notifications" width="92%" />
   <br/><sub><i>Notification bell and reminders</i></sub>
 </p>
 
@@ -104,7 +105,7 @@ Get instant in-app alerts for completed or failed transcriptions, new summaries 
 Every workspace is protected with split-screen sign-in and sign-up, password hashing, CSRF and rate-limit protection, and per-user data isolation. See [Security](#security).
 
 <p align="center">
-  <img src="docs/screenshots/auth-signup.png" alt="MeetBuddy authentication" width="92%" />
+  <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/auth-signup.png" alt="MeetBuddy authentication" width="92%" />
   <br/><sub><i>Split-screen sign-up</i></sub>
 </p>
 
@@ -124,7 +125,8 @@ flowchart LR
     STT -->|Transcript Segments| DB[(SQLite + SQLAlchemy)]
     DB -->|Grounded Transcript| GEM[Google Gemini 3.5 Flash-Lite]
     GEM -->|Summary, Intelligence & Tasks| DB
-    DB -->|Real-Time UI & Alerts| FE
+    BE -->|JSON responses| FE
+    BE <-->|Read / Write| DB
 ```
 
 ### End-to-end flow
@@ -151,84 +153,41 @@ flowchart LR
 
 ---
 
-## Quick Start
-
-For a full explanation of each step, jump to [Detailed Setup](#detailed-setup).
-
-```bash
-# 1. Clone
-git clone https://github.com/Karun982/MeetBuddy.git
-cd MeetBuddy
-
-# 2. Backend (terminal 1)
-cd backend
-python3 -m venv venv && source venv/bin/activate   # Windows: .\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-cp .env.example .env
-alembic upgrade head
-python -m app.seed                                  # optional demo data
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-
-# 3. Frontend (terminal 2)
-cd frontend
-npm install
-cp .env.example .env.local
-npm run dev
-```
-
-Then open **http://localhost:3000**.
-
-> [!TIP]
-> **Demo account** (auto-seeded in development): `demo@meetbuddy.ai` / `MeetBuddyDemo123`. You can also register your own account at `/register`.
-
----
-
-## Detailed Setup
+## Getting Started
 
 ### Prerequisites
 
-| Requirement | Version / notes |
-| :--- | :--- |
-| **Node.js** and **npm** | Node `18+` (recommended `22+`) |
-| **Python** | `3.11+` with `pip` and `venv` |
-| **FFmpeg** | Needed for video-to-audio extraction and audio compression |
-| **Git** | Any recent version |
+- **Node.js** `22+` and npm
+- **Python** `3.11+` with `pip` and `venv`
+- **FFmpeg** (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install Gyan.FFmpeg`)
+- **Git**
 
-Install FFmpeg:
-
-```bash
-brew install ffmpeg            # macOS
-sudo apt install ffmpeg        # Ubuntu / Debian
-winget install Gyan.FFmpeg     # Windows
-```
-
-### 1. Clone the repository
+### Backend (terminal 1)
 
 ```bash
 git clone https://github.com/Karun982/MeetBuddy.git
-cd MeetBuddy
-```
-
-### 2. Backend (`backend/`)
-
-```bash
-cd backend
-
-# Create and activate a virtual environment
+cd MeetBuddy/backend
 python3 -m venv venv
 source venv/bin/activate        # Windows (PowerShell): .\venv\Scripts\Activate.ps1
-
-# Install dependencies
 pip install -r requirements.txt
-
-# Create your local .env from the template
 cp .env.example .env
-
-# Generate a JWT secret and paste it into backend/.env
-python3 -c "import secrets; print('JWT_SECRET_KEY=' + secrets.token_hex(32))"
+alembic upgrade head
+python -m app.seed              # optional demo data
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-Configure `backend/.env`:
+### Frontend (terminal 2, from the repository root)
+
+```bash
+cd frontend
+npm install
+cp .env.example .env.local      # NEXT_PUBLIC_API_URL=http://localhost:8000
+npm run dev
+```
+
+Open **http://localhost:3000**. API docs are at http://localhost:8000/docs and the health check at http://localhost:8000/health.
+
+### Environment variables (`backend/.env`)
 
 | Variable | Required? | Purpose |
 | :--- | :--- | :--- |
@@ -238,62 +197,14 @@ Configure `backend/.env`:
 | `GROQ_API_KEY` | Optional | Fast Whisper transcription (`whisper-large-v3-turbo`) |
 | `ATTENDEE_API_KEY` | Optional | Live meeting bot for Google Meet, Zoom and Teams |
 
-> [!NOTE]
-> You can explore the full app without speech-to-text keys by seeding demo meetings or uploading `.txt`, `.vtt` or `.json` transcripts.
+You can try the app without speech-to-text keys by using demo data or uploading `.txt`, `.vtt` or `.json` transcripts.
 
-Initialize the database and optional demo data:
+### Demo account (local development)
 
-```bash
-alembic upgrade head      # apply migrations 0001 to 0009
-python -m app.seed        # optional: demo meetings, transcripts, summaries, intelligence and action items
-```
+`demo@meetbuddy.ai` / `MeetBuddyDemo123`
 
-In development the backend also auto-seeds the demo workspace on first startup.
-
-### 3. Frontend (`frontend/`)
-
-In a new terminal at the repository root:
-
-```bash
-cd frontend
-npm install
-cp .env.example .env.local
-```
-
-`frontend/.env.local` defaults to `NEXT_PUBLIC_API_URL=http://localhost:8000`.
-
----
-
-## Running Locally
-
-Run the backend and frontend in two separate terminals.
-
-**Terminal 1: FastAPI backend (port 8000)**
-
-```bash
-cd backend
-source venv/bin/activate        # Windows (PowerShell): .\venv\Scripts\Activate.ps1
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-**Terminal 2: Next.js frontend (port 3000)**
-
-```bash
-cd frontend
-npm run dev
-```
-
-| Page | URL |
-| :--- | :--- |
-| Landing | http://localhost:3000 |
-| Register / Login | http://localhost:3000/register, http://localhost:3000/login |
-| Dashboard | http://localhost:3000/dashboard |
-| Meetings library | http://localhost:3000/meetings |
-| Meeting detail | http://localhost:3000/meetings/`<meeting_id>` |
-| Task manager | http://localhost:3000/tasks |
-| Integrations, Profile, Settings | `/integrations`, `/profile`, `/settings` |
-| API health | http://localhost:8000/health (or `/api/v1/health`) |
-| Swagger docs | http://localhost:8000/docs |
+> [!WARNING]
+> The backend creates this account on startup when `ENVIRONMENT=development`, which is the template default. Set `ENVIRONMENT=production` on any server others can reach, and do not run `app.seed` there. Set `SEED_DEMO_PASSWORD` before seeding to use a different password. Changing these does not remove an account that already exists.
 
 <details>
 <summary><b>Troubleshooting</b></summary>
@@ -306,62 +217,17 @@ npm run dev
 
 ---
 
-## Database
-
-SQLite with SQLAlchemy 2.0, foreign keys enforced (`PRAGMA foreign_keys=ON`), and schema changes managed through Alembic migrations `0001` to `0009`.
-
-Core data areas:
-
-| Entity | Purpose |
-| :--- | :--- |
-| Users and sessions | Accounts, and refresh tokens stored only as SHA-256 hashes |
-| Meetings | Recording/transcript source, status, metadata, owner |
-| Transcript segments | Timestamped, speaker-labeled lines per meeting |
-| Summaries and intelligence | Gemini summaries and the 6-section intelligence report |
-| Action items | Tasks with assignee, priority, status and due date |
-| Notes | One personal Markdown notepad per meeting |
-| Notifications | In-app alerts, reminders and user preferences |
-
-<!-- TODO: add an ER diagram and per-table columns here (see docs/architecture.md). -->
-
----
-
 ## API Overview
 
-Base path: `/api/v1`. Interactive docs are available at `/docs` when the backend is running.
+Base path: `/api/v1`. With the backend running locally, the full reference is at `/docs` (disabled when `DEBUG=false`).
 
-### Auth and users
-
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/health` | Public | Backend health check |
-| `POST` | `/auth/register` | Public | Register a new account (`201`, `409`, `422`, `429`) |
-| `POST` | `/auth/login` | Public | Sign in, receive a 15-minute JWT and `HttpOnly` refresh cookie (`200`, `401`, `429`) |
-| `POST` | `/auth/refresh` | Cookie + CSRF | Rotate the refresh cookie and issue a fresh JWT |
-| `POST` | `/auth/logout` | Cookie + CSRF | Revoke the session and clear the cookie |
-| `GET` / `PUT` | `/auth/me`, `/users/me` | Bearer JWT | Get or update the current user profile |
-
-### Meetings and transcription
-
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/meetings/stats` | Bearer JWT | Per-user meeting counts, storage usage, recent meetings |
-| `POST` | `/meetings/upload` | Bearer JWT | Upload an audio/video recording (`multipart/form-data`, `201`) |
-| `POST` | `/meetings/join-bot` | Bearer JWT | Dispatch the Attendee bot to Meet, Zoom or Teams (`201`) |
-| `POST` | `/meetings/{id}/sync-bot`, `/leave-bot` | Bearer JWT | Sync recording/transcript from Attendee, or leave the call |
-| `GET` `POST` `PUT` `DELETE` | `/meetings`, `/meetings/{id}` | Bearer JWT | Meeting CRUD with ownership isolation (`404` anti-IDOR) |
-| `GET` | `/meetings/{id}/media` | Bearer JWT | HTTP byte-range audio/video streaming |
-| `POST` `GET` | `/meetings/{id}/transcribe`, `/transcript` | Bearer JWT | Queue transcription and fetch canonical segments |
-
-### AI, tasks, notes and notifications
-
-| Method | Endpoint | Auth | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` `GET` | `/meetings/{id}/summary/*` | Bearer JWT | Generate, retrieve or regenerate the Gemini summary |
-| `POST` `GET` `PATCH` `DELETE` | `/action-items*`, `/meetings/{id}/action-items/*` | Bearer JWT | AI action-item extraction and task management |
-| `POST` `GET` | `/meetings/{id}/intelligence*` | Bearer JWT | Generate, regenerate and query conversation intelligence |
-| `GET` `PUT` `DELETE` | `/meetings/{id}/notes` | Bearer JWT | Personal notepad CRUD |
-| `GET` `POST` `PATCH` `PUT` | `/notifications*` | Bearer JWT | Notifications, due-task reminder sync and preferences |
+| Area | Routes |
+| :--- | :--- |
+| Auth and users | `/auth/*`, `/users/me` |
+| Meetings, uploads and live bot | `/meetings*` |
+| Summaries, intelligence and notes | `/meetings/{id}/summary`, `/intelligence`, `/notes` |
+| Tasks | `/action-items*` |
+| Notifications | `/notifications*` |
 
 ---
 
@@ -377,35 +243,23 @@ Base path: `/api/v1`. Interactive docs are available at `/docs` when the backend
 
 ---
 
+## Privacy and Consent
+
+- **Get consent before recording.** Tell participants when a bot or recording is in use, and follow the laws that apply to them.
+- **Data leaves your server** when these features are used: audio goes to AssemblyAI or Groq, transcripts go to Google Gemini, and live calls are handled by Attendee. Check each provider's retention terms.
+- **Storage:** meeting data is kept in SQLite and recordings on the server's disk.
+
+---
+
 ## Testing
 
-**Backend (`pytest`)**
-
 ```bash
-cd backend
-source venv/bin/activate
+# Backend (from backend/, with the virtual environment active)
+alembic upgrade head   # some tests need the local database
 pytest -v
-```
 
-<details>
-<summary><b>What the backend suites cover</b></summary>
-
-| Suite | Coverage |
-| :--- | :--- |
-| `test_auth.py`, `test_security_hardening.py` | Registration, bcrypt hashing, JWT and `HttpOnly` refresh rotation, CSRF, rate limiting, spoofed URL rejection |
-| `test_meetings.py`, `test_attendee.py` | Meeting CRUD, anti-IDOR isolation, multipart uploads, disk cleanup, Attendee bot join/sync/leave |
-| `test_transcription.py` | Groq Whisper and AssemblyAI pipelines, FFmpeg extraction, retry recovery |
-| `test_summaries.py`, `test_action_items.py` | Gemini structured output, deduplication, task CRUD and filtering |
-| `test_conversation_intelligence_ai.py`, `test_conversation_intelligence_api.py` | Speaker analytics, SHA-256 fingerprinting, chunk-and-merge |
-| `test_notepad.py`, `test_notifications.py` | Notepad CRUD and autosave, notifications and reminder sync |
-| `test_seed.py` | Idempotent demo workspace seeding |
-
-</details>
-
-**Frontend type-check and build**
-
-```bash
-cd frontend
+# Frontend (from frontend/)
+TSX_TSCONFIG_PATH=tsconfig.test.json npx tsx --test tests/*.test.tsx   # PowerShell: set $env:TSX_TSCONFIG_PATH first
 ./node_modules/.bin/tsc --noEmit
 npm run build
 ```
@@ -413,6 +267,11 @@ npm run build
 ---
 
 ## Deployment
+
+**Live app:** https://meet-buddy-seven.vercel.app
+
+> [!IMPORTANT]
+> SQLite and uploaded recordings need persistent storage. On Render, attach a persistent disk at `/var/data` (paid plan); without it, data is lost on redeploy or restart.
 
 ### Docker Compose (local or VPS)
 
@@ -439,12 +298,3 @@ Follow the step-by-step production guide in [`docs/deployment.md`](docs/deployme
 | [`docs/summarization.md`](docs/summarization.md) | Gemini summaries |
 | [`docs/action-items.md`](docs/action-items.md) | Action-item extraction and tasks |
 | [`docs/conversation-intelligence.md`](docs/conversation-intelligence.md) | Conversation intelligence |
-
----
-
-## Assumptions and Notes
-
-- In development, the backend auto-seeds a demo workspace on first startup.
-- AI features require `GEMINI_API_KEY`. Speech-to-text and the live bot are optional and need their own keys, but you can still use the app by seeding demo data or uploading `.txt`, `.vtt` or `.json` transcripts.
-- FFmpeg must be installed locally for video uploads and audio compression.
-- Frontend and backend must be accessed consistently via `localhost` during local development so cookies behave correctly.
