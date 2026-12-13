@@ -261,9 +261,9 @@ export function WorkspaceShell({
           <div className="flex flex-col gap-3 px-2.5">
             {/* Brand Logo + Title */}
             <a
-              href="/dashboard"
-              onClick={(event) => handleLinkClick(event, "/dashboard")}
-              title="MeetBuddy Home"
+              href="/"
+              onClick={(event) => handleLinkClick(event, "/")}
+              title="MeetBuddy Landing Page"
               className="flex h-9 items-center gap-2.5 rounded-lg px-0.5"
             >
               <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#F04393] via-[#C63CE6] to-[#7356FF] shadow-xs">
