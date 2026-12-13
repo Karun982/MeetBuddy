@@ -45,7 +45,7 @@ MeetBuddy is a full-stack meeting intelligence platform inspired by **Fireflies.
 
 | Area | What you get |
 | :--- | :--- |
-| **Workspace** | Dark-first command center with a hover-expanding sidebar, global search, quick actions |
+| **Workspace** | Dark-first command center with a hover-expanding sidebar, meeting search, quick actions |
 | **Capture** | Live meeting bot (Google Meet, Zoom, Teams), audio/video uploads, transcript imports |
 | **Transcription** | Speaker-labeled, timestamped transcripts via AssemblyAI or Groq Whisper |
 | **AI Summaries** | Overview, Key Points, Detailed Summary, Decisions Made |
@@ -57,7 +57,7 @@ MeetBuddy is a full-stack meeting intelligence platform inspired by **Fireflies.
 
 ### Workspace Dashboard
 
-Navigate the whole workspace from a clean command center with a single-rail, hover-expanding sidebar. Search across meetings and transcripts, dispatch a live meeting bot, upload recordings, or check your Personal Assistant status from one place.
+Navigate the whole workspace from a clean command center with a single-rail, hover-expanding sidebar. Search meetings by title, filename, or participant, dispatch a live meeting bot, upload recordings, or check your Personal Assistant status from one place. Transcript text can be searched inside each meeting's transcript panel.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/image.png" alt="MeetBuddy workspace dashboard" width="92%" />
@@ -66,7 +66,7 @@ Navigate the whole workspace from a clean command center with a single-rail, hov
 
 ### Meetings Library and Live Bot
 
-Dispatch an **Attendee** bot to Google Meet, Zoom or Microsoft Teams calls, or upload recordings (`.mp3`, `.wav`, `.mp4`, `.mov`, `.webm`) and transcript files (`.txt`, `.vtt`, `.json`). Filter meetings by status, date range or participant, alongside the MeetBuddy AI quick-action panel.
+Dispatch an **Attendee** bot to Google Meet, Zoom or Microsoft Teams calls, or upload recordings (audio: `.mp3`, `.wav`, `.m4a`, `.aac`, `.ogg`, `.flac`; video: `.mp4`, `.mov`, `.mkv`, `.webm`) and transcript files (`.txt`, `.vtt`, `.json`). Filter meetings by status, date range or participant, alongside the MeetBuddy AI quick-action panel.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/Karun982/MeetBuddy/main/docs/screenshots/image%20copy%202.png" alt="MeetBuddy meetings library" width="92%" />
@@ -255,11 +255,11 @@ Base path: `/api/v1`. With the backend running locally, the full reference is at
 
 ```bash
 # Backend (from backend/, with the virtual environment active)
-alembic upgrade head   # some tests need the local database
+# Backend tests use isolated in-memory SQLite — no alembic/local DB needed
 pytest -v
 
 # Frontend (from frontend/)
-TSX_TSCONFIG_PATH=tsconfig.test.json npx tsx --test tests/*.test.tsx   # PowerShell: set $env:TSX_TSCONFIG_PATH first
+TSX_TSCONFIG_PATH=tsconfig.test.json npx tsx --test "tests/**/*.test.tsx" "src/**/*.test.tsx"   # PowerShell: set $env:TSX_TSCONFIG_PATH first
 ./node_modules/.bin/tsc --noEmit
 npm run build
 ```
