@@ -998,13 +998,13 @@ export function MeetingDetailContainer({
       toast.success(
         "Live transcript synced",
         res.segment_count > 0
-          ? `Synced ${res.segment_count} segment(s) from Vexa.`
+          ? `Synced ${res.segment_count} segment(s) from live bot.`
           : "Bot is still waiting for speech segments."
       );
     } catch (err) {
       toast.error(
         "Sync failed",
-        err instanceof Error ? err.message : "Could not sync from Vexa."
+        err instanceof Error ? err.message : "Could not sync live transcript."
       );
     } finally {
       setIsSyncingVexa(false);
@@ -1017,11 +1017,11 @@ export function MeetingDetailContainer({
     try {
       await withFreshToken((token) => leaveVexaMeeting(meeting.id, token));
       await loadMeetingAndTranscription();
-      toast.success("Bot removed", "Vexa bot left the meeting.");
+      toast.success("Bot removed", "Live bot left the meeting.");
     } catch (err) {
       toast.error(
         "Could not remove bot",
-        err instanceof Error ? err.message : "Failed to stop Vexa bot."
+        err instanceof Error ? err.message : "Failed to stop live bot."
       );
     } finally {
       setIsLeavingVexa(false);

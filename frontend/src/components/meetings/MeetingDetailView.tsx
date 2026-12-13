@@ -338,7 +338,7 @@ export function MeetingDetailView({
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : null}
                 <span>
-                  {isSyncingVexa ? "Syncing Vexa..." : "Sync Live Transcript"}
+                  {isSyncingVexa ? "Syncing..." : "Sync Live Transcript"}
                 </span>
               </button>
             ) : null}
