@@ -13,7 +13,7 @@ import secrets
 from pathlib import Path
 from typing import Annotated, Any, List, Literal, Optional
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 # Resolve `backend/.env` relative to this file so settings load reliably
@@ -107,6 +107,25 @@ class Settings(BaseSettings):
     ATTENDEE_API_KEY: Optional[str] = None
     ATTENDEE_TIMEOUT_SECONDS: int = 30
 
+    @field_validator("DATABASE_URL", mode="after")
+    @classmethod
+    def resolve_sqlite_database_url(cls, value: str) -> str:
+        """
+        Resolve relative SQLite paths against `BACKEND_ROOT` and ensure the
+        parent directory exists (e.g., `/var/data` on a Render persistent disk).
+        """
+        cleaned = value.strip()
+        if not cleaned.startswith("sqlite:///"):
+            return cleaned
+        raw_path = cleaned[len("sqlite:///"):]
+        if not raw_path or raw_path == ":memory:" or raw_path.startswith("file:"):
+            return cleaned
+        db_path = Path(raw_path)
+        if not db_path.is_absolute():
+            db_path = (BACKEND_ROOT / db_path).resolve()
+        db_path.parent.mkdir(parents=True, exist_ok=True)
+        return f"sqlite:///{db_path.as_posix()}"
+
     @field_validator("JWT_SECRET_KEY", mode="after")
     @classmethod
     def ensure_jwt_secret(cls, value: str) -> str:
@@ -120,6 +139,24 @@ class Settings(BaseSettings):
     def has_explicit_jwt_secret(self) -> bool:
         """True when a persistent JWT signing key was explicitly configured."""
         return self.JWT_SECRET_KEY != _EPHEMERAL_DEV_JWT_SECRET
+
+    @model_validator(mode="after")
+    def configure_production_cookie_defaults(self) -> "Settings":
+        """
+        Ensure cross-origin Vercel <-> Render refresh cookies work in production.
+
+        Browsers block `SameSite=Lax` cookies on cross-site `credentials: include`
+        calls, so non-development deployments default to `SameSite=None; Secure`.
+        """
+        if self.ENVIRONMENT.lower() != "development":
+            if self.ENVIRONMENT.lower() == "production":
+                self.DEBUG = False
+            if not self.COOKIE_SECURE and self.COOKIE_SAMESITE == "lax":
+                self.COOKIE_SECURE = True
+                self.COOKIE_SAMESITE = "none"
+        if self.COOKIE_SAMESITE == "none" and not self.COOKIE_SECURE:
+            self.COOKIE_SECURE = True
+        return self
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod

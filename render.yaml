@@ -1,0 +1,42 @@
+# Render Blueprint for MeetBuddy FastAPI Backend
+# Note: Uses Docker runtime so FFmpeg is pre-installed for audio extraction.
+# For persistent SQLite + uploaded media across redeploys, attach a Render
+# Persistent Disk at `/var/data` (requires a paid Render instance plan).
+services:
+  - type: web
+    name: meetbuddy-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: DATABASE_URL
+        value: sqlite:////var/data/meetbuddy.db
+      - key: MEETINGS_STORAGE_DIR
+        value: /var/data/meetings
+      - key: TRANSCRIPTION_TEMP_DIR
+        value: /var/data/tmp
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ASSEMBLYAI_API_KEY
+        sync: false
+      - key: ATTENDEE_API_KEY
+        sync: false
+    disk:
+      name: meetbuddy-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -15,6 +15,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.health import router as health_router
 from app.api.router import api_router
 from app.core.config import settings
 from app.core.exceptions import register_exception_handlers
@@ -66,6 +67,11 @@ def create_application() -> FastAPI:
             "JWT_SECRET_KEY must be configured in environment variables when ENVIRONMENT != 'development'."
         )
 
+    if settings.ENVIRONMENT.lower() != "development" and "*" in settings.CORS_ORIGINS:
+        raise RuntimeError(
+            "Wildcard '*' is not permitted in CORS_ORIGINS when credentials are enabled."
+        )
+
     application = FastAPI(
         title=settings.APP_NAME,
         version=settings.APP_VERSION,
@@ -110,7 +116,8 @@ def create_application() -> FastAPI:
     # Register consistent global exception handlers (AppException, HTTP, Validation, 500)
     register_exception_handlers(application)
 
-    # Mount all versioned v1 endpoints under `/api/v1`
+    # Mount root `/health` for Render/Docker health checks and `/api/v1/*` for API routes
+    application.include_router(health_router)
     application.include_router(api_router, prefix=settings.API_V1_PREFIX)
 
     logger.info(

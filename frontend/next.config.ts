@@ -1,11 +1,15 @@
+import path from "path";
 import type { NextConfig } from "next";
 
 /**
  * Next.js configuration for MeetBuddy.
+ * - `outputFileTracingRoot` pins tracing to `frontend/` so Vercel and Next.js
+ *   ignore legacy root lockfiles.
  * - `images.unoptimized` ensures static local assets render reliably.
  * - `headers()` adds baseline browser security headers across all routes.
  */
 const nextConfig: NextConfig = {
+  outputFileTracingRoot: path.join(__dirname),
   images: {
     unoptimized: true,
   },

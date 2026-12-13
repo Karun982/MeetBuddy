@@ -1,21 +1,8 @@
 import type { Metadata } from "next";
-import { DM_Sans, Inter } from "next/font/google";
 import "@/styles/globals.css";
 import { AuthProvider } from "@/context/AuthContext";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { ToastProvider } from "@/context/ToastContext";
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-});
 
 export const metadata: Metadata = {
   title: "MeetBuddy | Your AI Teammate For Meetings",
@@ -25,8 +12,8 @@ export const metadata: Metadata = {
 
 /**
  * Root Next.js App Router layout.
- * Loads Fireflies-style DM Sans (headings) + Inter (body) Google Fonts
- * and wraps every page inside ThemeProvider, AuthProvider, and ToastProvider.
+ * Loads Fireflies-style DM Sans (headings) + Inter (body) via stylesheet link
+ * so production builds never fail on build-time Google Font fetches.
  */
 export default function RootLayout({
   children,
@@ -34,7 +21,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${inter.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        />
+      </head>
       <body className="antialiased bg-[#111114] text-[#FAFAFA]">
         <ThemeProvider>
           <AuthProvider>

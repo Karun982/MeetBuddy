@@ -1,7 +1,8 @@
 import { ApiErrorResponse, ApiRequestError } from "../types/api";
 
 const DEFAULT_API_BASE_URL = "http://localhost:8000/api/v1";
-const REQUEST_TIMEOUT_MS = 8000;
+// 30s default timeout accommodates Render cold starts without hanging indefinitely
+const REQUEST_TIMEOUT_MS = 30000;
 const UPLOAD_TIMEOUT_MS = 300000; // 5 minutes for large audio/video files (up to 100 MB)
 
 export interface ApiRequestOptions extends RequestInit {
@@ -27,19 +28,21 @@ export interface ApiUploadOptions {
 /**
  * Resolves the centralized backend API base URL from environment configuration.
  *
- * Why this helper exists:
- * - Backend URLs should never be hardcoded inside UI components.
- * - In Next.js, `NEXT_PUBLIC_API_BASE_URL` is read from `.env.local`.
- * - Checking `typeof process !== "undefined"` keeps the helper safe across
- *   both Next.js and browser-only preview runtimes.
+ * Supports both `NEXT_PUBLIC_API_URL` (recommended for Vercel) and
+ * `NEXT_PUBLIC_API_BASE_URL` (local `.env.local` compatibility), and ensures
+ * the `/api/v1` prefix is present once without trailing slashes.
  */
 export function getApiBaseUrl(): string {
   const configuredUrl =
-    typeof process !== "undefined" ? process.env?.NEXT_PUBLIC_API_BASE_URL : undefined;
+    typeof process !== "undefined"
+      ? process.env?.NEXT_PUBLIC_API_BASE_URL || process.env?.NEXT_PUBLIC_API_URL
+      : undefined;
 
-  const baseUrl = configuredUrl?.trim() || DEFAULT_API_BASE_URL;
-  // Remove trailing slash so joining with `/auth/login` never creates `//auth/login`
-  return baseUrl.replace(/\/+$/, "");
+  const trimmed = (configuredUrl?.trim() || DEFAULT_API_BASE_URL).replace(/\/+$/, "");
+  if (trimmed.endsWith("/api/v1")) {
+    return trimmed;
+  }
+  return `${trimmed}/api/v1`;
 }
 
 /**

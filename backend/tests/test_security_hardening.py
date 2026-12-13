@@ -53,10 +53,29 @@ def test_login_rate_limit_blocks_excessive_bursts() -> None:
         clear_auth_rate_limits()
 
 
+def test_production_settings_enforce_secure_defaults() -> None:
+    from app.core.config import Settings
+
+    prod = Settings(
+        ENVIRONMENT="production",
+        JWT_SECRET_KEY="prod-test-secret-key",
+        DEBUG=True,
+        COOKIE_SECURE=False,
+        COOKIE_SAMESITE="lax",
+    )
+    assert prod.DEBUG is False
+    assert prod.COOKIE_SECURE is True
+    assert prod.COOKIE_SAMESITE == "none"
+
+
 def test_security_headers_attached_on_api_responses() -> None:
     client = TestClient(app)
-    resp = client.get("/api/v1/health")
-    assert resp.status_code == 200
-    assert resp.headers.get("x-content-type-options") == "nosniff"
-    assert resp.headers.get("x-frame-options") == "DENY"
-    assert resp.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
+    for path in ("/health", "/api/v1/health"):
+        resp = client.get(path)
+        assert resp.status_code == 200
+        data = resp.json()
+        assert data["status"] == "healthy"
+        assert data["database"] == "connected"
+        assert resp.headers.get("x-content-type-options") == "nosniff"
+        assert resp.headers.get("x-frame-options") == "DENY"
+        assert resp.headers.get("referrer-policy") == "strict-origin-when-cross-origin"

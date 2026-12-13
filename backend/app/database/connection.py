@@ -35,14 +35,18 @@ engine = create_engine(
 @event.listens_for(engine, "connect")
 def enable_sqlite_foreign_keys(dbapi_connection: Any, _connection_record: Any) -> None:
     """
-    Turn on foreign-key constraint enforcement every time SQLite opens a connection.
-
-    Without this listener, SQLite silently ignores `ForeignKey(...)` constraints,
-    which could allow orphaned transcripts or action items in later phases.
+    Configure SQLite pragmas on every new connection:
+    - `foreign_keys=ON`: enforce relational integrity across all tables
+    - `busy_timeout=5000`: wait up to 5s under concurrent FastAPI requests
+    - `journal_mode=WAL` + `synchronous=NORMAL`: improve concurrent read/write throughput
     """
     if settings.DATABASE_URL.startswith("sqlite"):
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
+        cursor.execute("PRAGMA busy_timeout=5000")
+        if ":memory:" not in settings.DATABASE_URL:
+            cursor.execute("PRAGMA journal_mode=WAL")
+            cursor.execute("PRAGMA synchronous=NORMAL")
         cursor.close()
 
 
