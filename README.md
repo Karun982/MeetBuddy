@@ -59,7 +59,7 @@ MeetBuddy is a full-stack meeting intelligence platform inspired by **Fireflies.
 Navigate the whole workspace from a clean command center with a single-rail, hover-expanding sidebar. Search across meetings and transcripts, dispatch a live meeting bot, upload recordings, or check your Personal Assistant status from one place.
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="MeetBuddy workspace dashboard" width="92%" />
+  <img src="docs/screenshots/image.png" alt="MeetBuddy workspace dashboard" width="92%" />
   <br/><sub><i>Workspace dashboard and command center</i></sub>
 </p>
 
@@ -68,7 +68,7 @@ Navigate the whole workspace from a clean command center with a single-rail, hov
 Dispatch an **Attendee** bot to Google Meet, Zoom or Microsoft Teams calls, or upload recordings (`.mp3`, `.wav`, `.mp4`, `.mov`, `.webm`) and transcript files (`.txt`, `.vtt`, `.json`). Filter meetings by status, date range or participant, alongside the MeetBuddy AI quick-action panel.
 
 <p align="center">
-  <img src="docs/screenshots/meetings-library.png" alt="MeetBuddy meetings library" width="92%" />
+  <img src="docs/screenshots/image%20copy%202.png" alt="MeetBuddy meetings library" width="92%" />
   <br/><sub><i>Meetings library with filters and quick actions</i></sub>
 </p>
 
@@ -77,7 +77,7 @@ Dispatch an **Attendee** bot to Google Meet, Zoom or Microsoft Teams calls, or u
 Transcribe with **AssemblyAI** (`universal-2` diarization) or **Groq Whisper** (`whisper-large-v3-turbo`), then generate **Gemini 3.5 Flash-Lite** summaries and a 6-section Conversation Intelligence report. Every timestamp and excerpt stays synchronized with the docked media player, next to a personal Markdown **Notepad**.
 
 <p align="center">
-  <img src="docs/screenshots/meeting-detail.png" alt="MeetBuddy meeting detail and intelligence" width="92%" />
+  <img src="docs/screenshots/image%20copy%203.png" alt="MeetBuddy meeting detail and intelligence" width="92%" />
   <br/><sub><i>Meeting detail with synced transcript, intelligence and notepad</i></sub>
 </p>
 
@@ -86,7 +86,7 @@ Transcribe with **AssemblyAI** (`universal-2` diarization) or **Groq Whisper** (
 Extract action items, assignees, priorities and deadlines grounded in the transcript, or create tasks manually. Track `Total`, `Pending`, `In Progress` and `Completed` commitments across all meetings in the central `/tasks` dashboard.
 
 <p align="center">
-  <img src="docs/screenshots/task-manager.png" alt="MeetBuddy task manager" width="92%" />
+  <img src="docs/screenshots/image%20copy%204.png" alt="MeetBuddy task manager" width="92%" />
   <br/><sub><i>Task manager across all meetings</i></sub>
 </p>
 
@@ -95,7 +95,7 @@ Extract action items, assignees, priorities and deadlines grounded in the transc
 Get instant in-app alerts for completed or failed transcriptions, new summaries and intelligence reports, extracted action items, and idempotent due/overdue task reminders. Configure them from `/settings`.
 
 <p align="center">
-  <img src="docs/screenshots/notifications.png" alt="MeetBuddy notifications" width="92%" />
+  <img src="docs/screenshots/image%20copy.png" alt="MeetBuddy notifications" width="92%" />
   <br/><sub><i>Notification bell and reminders</i></sub>
 </p>
 
