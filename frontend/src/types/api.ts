@@ -603,13 +603,13 @@ export interface NotificationPreference {
   updated_at: string;
 }
 
-export interface VexaJoinRequest {
+export interface BotJoinRequest {
   meeting_url: string;
   title?: string | null;
   bot_name?: string;
 }
 
-export interface VexaSyncResponse {
+export interface BotSyncResponse {
   meeting_id: string;
   status: string;
   segment_count: number;

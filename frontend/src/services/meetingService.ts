@@ -7,8 +7,8 @@ import {
   MeetingStatsResponse,
   MeetingStatus,
   MeetingUpdateRequest,
-  VexaJoinRequest,
-  VexaSyncResponse,
+  BotJoinRequest,
+  BotSyncResponse,
 } from "../types/api";
 
 export type MeetingSortOrder = "desc" | "asc";
@@ -169,8 +169,8 @@ export function fetchMeetingMediaBlob(
   );
 }
 
-export function joinVexaMeeting(
-  payload: VexaJoinRequest,
+export function joinBotMeeting(
+  payload: BotJoinRequest,
   accessToken: string
 ): Promise<Meeting> {
   return apiRequest<Meeting>("/meetings/join-bot", {
@@ -180,11 +180,11 @@ export function joinVexaMeeting(
   });
 }
 
-export function syncVexaTranscript(
+export function syncBotTranscript(
   meetingId: string,
   accessToken: string
-): Promise<VexaSyncResponse> {
-  return apiRequest<VexaSyncResponse>(
+): Promise<BotSyncResponse> {
+  return apiRequest<BotSyncResponse>(
     `/meetings/${encodeURIComponent(meetingId)}/sync-bot`,
     {
       method: "POST",
@@ -194,7 +194,7 @@ export function syncVexaTranscript(
   );
 }
 
-export function leaveVexaMeeting(
+export function leaveBotMeeting(
   meetingId: string,
   accessToken: string
 ): Promise<{ meeting_id: string; status: string; message: string }> {

@@ -8,7 +8,7 @@ import {
   deleteMeetingRecord,
   fetchMeetings,
   fetchMeetingStats,
-  joinVexaMeeting,
+  joinBotMeeting,
   updateMeetingRecord,
   uploadMeetingRecording,
 } from "../../services/meetingService";
@@ -20,7 +20,7 @@ import {
   Meeting,
   MeetingStatsResponse,
   MeetingUpdateRequest,
-  VexaJoinRequest,
+  BotJoinRequest,
 } from "../../types/api";
 import { CreateMeetingFormSubmission } from "./CreateMeetingModal";
 import { DashboardView } from "./DashboardView";
@@ -297,12 +297,12 @@ export function DashboardContainer({
     onNavigate(path);
   };
 
-  const handleJoinVexaMeeting = async (payload: VexaJoinRequest) => {
+  const handleJoinBotMeeting = async (payload: BotJoinRequest) => {
     const created = await withFreshToken((token) =>
-      joinVexaMeeting(payload, token)
+      joinBotMeeting(payload, token)
     );
     await reloadCurrentView();
-    toast.success("Vexa bot dispatched", `"${created.title}" created.`);
+    toast.success("Live bot dispatched", `"${created.title}" created.`);
     onNavigate(`/meetings/${created.id}`);
   };
 
@@ -331,7 +331,7 @@ export function DashboardContainer({
       onRefresh={reloadCurrentView}
       onCreateMeeting={handleCreateMeeting}
       onUploadMeeting={handleUploadMeeting}
-      onJoinVexaMeeting={handleJoinVexaMeeting}
+      onJoinBotMeeting={handleJoinBotMeeting}
       onUpdateMeeting={handleUpdateMeeting}
       onDeleteMeeting={handleDeleteMeeting}
       onViewMeeting={(meeting) => onNavigate(`/meetings/${meeting.id}`)}

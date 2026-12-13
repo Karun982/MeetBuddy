@@ -14,8 +14,8 @@ import {
   deleteMeetingRecord,
   fetchMeetingById,
   fetchMeetingMediaBlob,
-  leaveVexaMeeting,
-  syncVexaTranscript,
+  leaveBotMeeting,
+  syncBotTranscript,
   updateMeetingRecord,
 } from "../../services/meetingService";
 import {
@@ -87,8 +87,8 @@ export function MeetingDetailContainer({
   const toast = useToast();
   const [meeting, setMeeting] = useState<Meeting | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isSyncingVexa, setIsSyncingVexa] = useState(false);
-  const [isLeavingVexa, setIsLeavingVexa] = useState(false);
+  const [isSyncingBot, setIsSyncingBot] = useState(false);
+  const [isLeavingBot, setIsLeavingBot] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   // Phase 4 transcription state
@@ -987,12 +987,12 @@ export function MeetingDetailContainer({
     onNavigate("/dashboard");
   };
 
-  const handleSyncVexa = async () => {
-    if (!meeting || isSyncingVexa) return;
-    setIsSyncingVexa(true);
+  const handleSyncBot = async () => {
+    if (!meeting || isSyncingBot) return;
+    setIsSyncingBot(true);
     try {
       const res = await withFreshToken((token) =>
-        syncVexaTranscript(meeting.id, token)
+        syncBotTranscript(meeting.id, token)
       );
       await loadMeetingAndTranscription();
       toast.success(
@@ -1007,15 +1007,15 @@ export function MeetingDetailContainer({
         err instanceof Error ? err.message : "Could not sync live transcript."
       );
     } finally {
-      setIsSyncingVexa(false);
+      setIsSyncingBot(false);
     }
   };
 
-  const handleLeaveVexa = async () => {
-    if (!meeting || isLeavingVexa) return;
-    setIsLeavingVexa(true);
+  const handleLeaveBot = async () => {
+    if (!meeting || isLeavingBot) return;
+    setIsLeavingBot(true);
     try {
-      await withFreshToken((token) => leaveVexaMeeting(meeting.id, token));
+      await withFreshToken((token) => leaveBotMeeting(meeting.id, token));
       await loadMeetingAndTranscription();
       toast.success("Bot removed", "Live bot left the meeting.");
     } catch (err) {
@@ -1024,7 +1024,7 @@ export function MeetingDetailContainer({
         err instanceof Error ? err.message : "Failed to stop live bot."
       );
     } finally {
-      setIsLeavingVexa(false);
+      setIsLeavingBot(false);
     }
   };
 
@@ -1046,10 +1046,10 @@ export function MeetingDetailContainer({
       }}
       onUpdateMeeting={handleUpdateMeeting}
       onDeleteMeeting={handleDeleteMeeting}
-      isSyncingVexa={isSyncingVexa}
-      onSyncVexa={handleSyncVexa}
-      isLeavingVexa={isLeavingVexa}
-      onLeaveVexa={handleLeaveVexa}
+      isSyncingBot={isSyncingBot}
+      onSyncBot={handleSyncBot}
+      isLeavingBot={isLeavingBot}
+      onLeaveBot={handleLeaveBot}
       transcriptionStatus={transcriptionStatus}
       transcript={transcript}
       isLoadingTranscription={isLoadingTranscription}

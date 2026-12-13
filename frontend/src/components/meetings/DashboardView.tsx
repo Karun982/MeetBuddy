@@ -21,7 +21,7 @@ import {
   MeetingStatsResponse,
   MeetingUpdateRequest,
   UserProfile,
-  VexaJoinRequest,
+  BotJoinRequest,
 } from "../../types/api";
 import { WorkspaceShell } from "../workspace/WorkspaceShell";
 import {
@@ -64,7 +64,7 @@ interface DashboardViewProps {
     payload: UploadMeetingFormPayload,
     onProgress: (percent: number) => void
   ) => Promise<void>;
-  onJoinVexaMeeting?: (payload: VexaJoinRequest) => Promise<void>;
+  onJoinBotMeeting?: (payload: BotJoinRequest) => Promise<void>;
   onUpdateMeeting: (meetingId: string, payload: MeetingUpdateRequest) => Promise<void>;
   onDeleteMeeting: (meeting: Meeting) => Promise<void>;
   onViewMeeting: (meeting: Meeting) => void;
@@ -94,7 +94,7 @@ export function DashboardView({
   onRefresh,
   onCreateMeeting,
   onUploadMeeting,
-  onJoinVexaMeeting,
+  onJoinBotMeeting,
   onUpdateMeeting,
   onDeleteMeeting,
   onViewMeeting,
@@ -103,7 +103,7 @@ export function DashboardView({
 }: DashboardViewProps) {
   const [createOpen, setCreateOpen] = useState(false);
   const [uploadOpen, setUploadOpen] = useState(false);
-  const [joinVexaOpen, setJoinVexaOpen] = useState(false);
+  const [joinBotOpen, setJoinBotOpen] = useState(false);
   const [captureMenuOpen, setCaptureMenuOpen] = useState(false);
   const captureMenuRef = useRef<HTMLDivElement | null>(null);
   const [editingMeeting, setEditingMeeting] = useState<Meeting | null>(null);
@@ -198,12 +198,12 @@ export function DashboardView({
 
             {captureMenuOpen ? (
               <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-xl border border-[#EAECEF] bg-white py-1.5 shadow-lg z-50">
-                {onJoinVexaMeeting ? (
+                {onJoinBotMeeting ? (
                   <button
                     type="button"
                     onClick={() => {
                       setCaptureMenuOpen(false);
-                      setJoinVexaOpen(true);
+                      setJoinBotOpen(true);
                     }}
                     className="flex w-full items-center gap-2.5 px-3.5 py-2 text-left text-xs font-medium text-[#111827] transition-colors hover:bg-[#F5F6F8] cursor-pointer"
                   >
@@ -294,10 +294,10 @@ export function DashboardView({
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {onJoinVexaMeeting ? (
+                  {onJoinBotMeeting ? (
                     <button
                       type="button"
-                      onClick={() => setJoinVexaOpen(true)}
+                      onClick={() => setJoinBotOpen(true)}
                       title="Send live bot to meeting"
                       className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-xs font-medium text-[#6B7280] transition-colors hover:bg-[#F5F6F8] hover:text-[#111827] cursor-pointer"
                     >
@@ -342,10 +342,10 @@ export function DashboardView({
 
             {/* 4 Minimal Fireflies Action Cards */}
             <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {onJoinVexaMeeting ? (
+              {onJoinBotMeeting ? (
                 <button
                   type="button"
-                  onClick={() => setJoinVexaOpen(true)}
+                  onClick={() => setJoinBotOpen(true)}
                   className="rounded-xl border border-[#EAECEF] bg-white p-3.5 text-left transition-colors hover:bg-[#F5F6F8] cursor-pointer"
                 >
                   <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-[#F5F6F8] text-[#6B7280]">
@@ -583,7 +583,7 @@ export function DashboardView({
                   </button>
                   <button
                     type="button"
-                    onClick={() => setJoinVexaOpen(true)}
+                    onClick={() => setJoinBotOpen(true)}
                     className="flex w-full items-center gap-2 rounded-lg border border-[#EAECEF] bg-[#FAFAFC] px-3 py-2 text-left text-xs font-medium text-[#111827] transition-colors hover:bg-[#F5F6F8] cursor-pointer"
                   >
                     <Bot className="h-3.5 w-3.5 text-[#D97706]" />
@@ -655,11 +655,11 @@ export function DashboardView({
         onConfirmDelete={onDeleteMeeting}
       />
 
-      {onJoinVexaMeeting ? (
+      {onJoinBotMeeting ? (
         <JoinLiveMeetingModal
-          isOpen={joinVexaOpen}
-          onClose={() => setJoinVexaOpen(false)}
-          onJoin={onJoinVexaMeeting}
+          isOpen={joinBotOpen}
+          onClose={() => setJoinBotOpen(false)}
+          onJoin={onJoinBotMeeting}
         />
       ) : null}
     </WorkspaceShell>

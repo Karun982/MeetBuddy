@@ -2,16 +2,16 @@
 
 import { useState } from "react";
 import { Bot, Loader2, X } from "lucide-react";
-import { VexaJoinRequest } from "../../types/api";
+import { BotJoinRequest } from "../../types/api";
 
 interface JoinLiveMeetingModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onJoin: (payload: VexaJoinRequest) => Promise<void>;
+  onJoin: (payload: BotJoinRequest) => Promise<void>;
 }
 
 /**
- * Modal for dispatching a Vexa bot to a live Google Meet, Zoom, or Teams call.
+ * Modal for dispatching a bot to a live Google Meet, Zoom, or Teams call.
  */
 export function JoinLiveMeetingModal({
   isOpen,
@@ -47,7 +47,7 @@ export function JoinLiveMeetingModal({
       setError(
         err instanceof Error
           ? err.message
-          : "Could not join meeting with Vexa."
+          : "Could not join meeting."
       );
     } finally {
       setIsSubmitting(false);
@@ -59,7 +59,7 @@ export function JoinLiveMeetingModal({
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="join-vexa-title"
+      aria-labelledby="join-bot-title"
     >
       <div className="w-full max-w-md rounded-2xl border border-[#EAECEF] bg-white p-5 shadow-xl">
         <div className="flex items-center justify-between border-b border-[#F1F2F6] pb-3">
@@ -69,7 +69,7 @@ export function JoinLiveMeetingModal({
             </span>
             <div>
               <h2
-                id="join-vexa-title"
+                id="join-bot-title"
                 className="text-sm font-semibold text-[#111827]"
               >
                 Join Live Meeting (Attendee)
@@ -93,13 +93,13 @@ export function JoinLiveMeetingModal({
         <form onSubmit={(e) => void handleSubmit(e)} className="mt-4 space-y-3.5">
           <div>
             <label
-              htmlFor="vexa-meeting-url"
+              htmlFor="bot-meeting-url"
               className="block text-xs font-medium text-[#374151]"
             >
               Meeting URL *
             </label>
             <input
-              id="vexa-meeting-url"
+              id="bot-meeting-url"
               type="url"
               required
               value={meetingUrl}
@@ -111,13 +111,13 @@ export function JoinLiveMeetingModal({
 
           <div>
             <label
-              htmlFor="vexa-meeting-title"
+              htmlFor="bot-meeting-title"
               className="block text-xs font-medium text-[#374151]"
             >
               Meeting Title (optional)
             </label>
             <input
-              id="vexa-meeting-title"
+              id="bot-meeting-title"
               type="text"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
@@ -128,13 +128,13 @@ export function JoinLiveMeetingModal({
 
           <div>
             <label
-              htmlFor="vexa-bot-name"
+              htmlFor="bot-bot-name"
               className="block text-xs font-medium text-[#374151]"
             >
               Bot Display Name
             </label>
             <input
-              id="vexa-bot-name"
+              id="bot-bot-name"
               type="text"
               value={botName}
               onChange={(e) => setBotName(e.target.value)}

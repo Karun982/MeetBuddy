@@ -59,10 +59,10 @@ interface MeetingDetailViewProps {
     payload: MeetingUpdateRequest
   ) => Promise<void>;
   onDeleteMeeting: (meeting: Meeting) => Promise<void>;
-  isSyncingVexa?: boolean;
-  onSyncVexa?: () => Promise<void>;
-  isLeavingVexa?: boolean;
-  onLeaveVexa?: () => Promise<void>;
+  isSyncingBot?: boolean;
+  onSyncBot?: () => Promise<void>;
+  isLeavingBot?: boolean;
+  onLeaveBot?: () => Promise<void>;
   transcriptionStatus?: TranscriptionStatusResponse | null;
   transcript?: TranscriptResponse | null;
   isLoadingTranscription?: boolean;
@@ -146,10 +146,10 @@ export function MeetingDetailView({
   onLogout,
   onUpdateMeeting,
   onDeleteMeeting,
-  isSyncingVexa = false,
-  onSyncVexa,
-  isLeavingVexa = false,
-  onLeaveVexa,
+  isSyncingBot = false,
+  onSyncBot,
+  isLeavingBot = false,
+  onLeaveBot,
   transcriptionStatus = null,
   transcript = null,
   isLoadingTranscription = false,
@@ -312,33 +312,33 @@ export function MeetingDetailView({
           <>
             {meeting.source_type === "bot" &&
             meeting.status === "processing" &&
-            onLeaveVexa ? (
+            onLeaveBot ? (
               <button
                 type="button"
-                disabled={isLeavingVexa}
-                onClick={() => void onLeaveVexa()}
+                disabled={isLeavingBot}
+                onClick={() => void onLeaveBot()}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-[#FECACA] bg-white px-3 py-1.5 text-xs font-medium text-[#B91C1C] transition-colors hover:bg-[#FEF2F2] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                {isLeavingVexa ? (
+                {isLeavingBot ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : null}
                 <span>
-                  {isLeavingVexa ? "Leaving..." : "Leave Meeting"}
+                  {isLeavingBot ? "Leaving..." : "Leave Meeting"}
                 </span>
               </button>
             ) : null}
-            {meeting.source_type === "bot" && onSyncVexa ? (
+            {meeting.source_type === "bot" && onSyncBot ? (
               <button
                 type="button"
-                disabled={isSyncingVexa}
-                onClick={() => void onSyncVexa()}
+                disabled={isSyncingBot}
+                onClick={() => void onSyncBot()}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-[#6346FF] px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#5235F0] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                {isSyncingVexa ? (
+                {isSyncingBot ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 ) : null}
                 <span>
-                  {isSyncingVexa ? "Syncing..." : "Sync Live Transcript"}
+                  {isSyncingBot ? "Syncing..." : "Sync Live Transcript"}
                 </span>
               </button>
             ) : null}
