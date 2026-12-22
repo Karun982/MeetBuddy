@@ -30,6 +30,7 @@ MeetBuddy is a full-stack meeting intelligence platform inspired by **Fireflies.
 
 - [Features](#features)
 - [Architecture](#architecture)
+- [Database Schema](#database-schema)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [API Overview](#api-overview)
@@ -136,6 +137,146 @@ flowchart LR
 3. **Transcribe:** recordings are preprocessed with FFmpeg when needed and transcribed by AssemblyAI or Groq Whisper into timestamped, speaker-labeled `TranscriptSegment` rows.
 4. **Analyze with Gemini:** on `/meetings/[id]`, generate AI summaries, 6-section Conversation Intelligence and action items, all grounded in the stored transcript.
 5. **Track and review:** playback in the docked media player stays in sync with transcript segments and chapters. Personal notes autosave in the **Notepad** tab, and due-task reminders surface in the **Notification Bell** and `/tasks`.
+
+---
+
+## Database Schema
+
+MeetBuddy uses **SQLite** (WAL mode, `PRAGMA foreign_keys=ON`) with **17 normalized tables** managed by SQLAlchemy 2.0 and Alembic migrations `0001`–`0009`. All primary keys are 36-character UUID4 strings.
+
+```mermaid
+erDiagram
+    users ||--o{ user_sessions : "has"
+    users ||--o{ meetings : "owns"
+    users ||--o{ transcripts : "owns"
+    users ||--o{ meeting_summaries : "owns"
+    users ||--o{ meeting_intelligence : "owns"
+    users ||--o{ action_items : "owns"
+    users ||--o{ action_items : "assigned_to"
+    users ||--o{ meeting_notes : "writes"
+    users ||--o{ notifications : "receives"
+    users ||--o| notification_preferences : "configures"
+
+    meetings ||--o{ meeting_participants : "has"
+    meetings ||--o| transcripts : "has"
+    meetings ||--o| meeting_summaries : "has"
+    meetings ||--o| meeting_intelligence : "has"
+    meetings ||--o{ action_items : "has"
+    meetings ||--o{ meeting_notes : "has"
+    meetings ||--o{ notifications : "triggers"
+
+    transcripts ||--o{ transcript_segments : "contains"
+
+    meeting_intelligence ||--o{ meeting_topics : "extracts"
+    meeting_intelligence ||--o{ meeting_chapters : "segments"
+    meeting_intelligence ||--o{ meeting_key_moments : "highlights"
+    meeting_intelligence ||--o{ meeting_questions : "tracks"
+    meeting_intelligence ||--o{ meeting_speaker_insights : "measures"
+
+    action_items ||--o{ notifications : "reminds"
+
+    users {
+        string id PK
+        string full_name
+        string email UK
+        string hashed_password
+        boolean is_active
+    }
+    user_sessions {
+        string id PK
+        string user_id FK
+        string token_hash UK
+        datetime expires_at
+        datetime revoked_at
+    }
+    meetings {
+        string id PK
+        string user_id FK
+        string title
+        datetime meeting_date
+        int duration
+        string source_type
+        string stored_filename UK
+        string file_path
+        string status
+    }
+    transcripts {
+        string id PK
+        string meeting_id FK
+        string user_id FK
+        string provider
+        string status
+        boolean has_speaker_labels
+    }
+    transcript_segments {
+        string id PK
+        string transcript_id FK
+        int sequence_number
+        string speaker_label
+        text text
+        float start_time
+        float end_time
+    }
+    meeting_summaries {
+        string id PK
+        string meeting_id FK
+        text overview
+        json detailed_summary
+        json key_points
+        json decisions
+    }
+    meeting_intelligence {
+        string id PK
+        string meeting_id FK
+        string transcript_fingerprint
+        string timing_precision
+    }
+    action_items {
+        string id PK
+        string meeting_id FK
+        string user_id FK
+        string assignee_user_id FK
+        string title
+        date due_date
+        string priority
+        string status
+    }
+    meeting_notes {
+        string id PK
+        string meeting_id FK
+        string user_id FK
+        text content
+    }
+    notifications {
+        string id PK
+        string user_id FK
+        string type
+        boolean is_read
+        string dedupe_key
+    }
+```
+
+| Table | Purpose | Key Constraints & Relationships |
+| :--- | :--- | :--- |
+| `users` | Registered user accounts | `email` (`UNIQUE`), cascades on delete to all user-owned records |
+| `user_sessions` | Rotating refresh token sessions | `user_id` → `users.id` (`CASCADE`), `token_hash` (`UNIQUE`, SHA-256) |
+| `meetings` | Meeting & recording metadata | `user_id` → `users.id` (`CASCADE`), `stored_filename` (`UNIQUE`), `duration >= 0`, `file_size > 0` |
+| `meeting_participants` | Normalized meeting attendees | `meeting_id` → `meetings.id` (`CASCADE`), `UNIQUE(meeting_id, name)` |
+| `transcripts` | Canonical transcript per meeting | `meeting_id` → `meetings.id` (`UNIQUE`, `CASCADE`), `user_id` → `users.id` (`CASCADE`) |
+| `transcript_segments` | Ordered speech utterances | `transcript_id` → `transcripts.id` (`CASCADE`), `UNIQUE(transcript_id, sequence_number)` |
+| `meeting_summaries` | Gemini structured summaries | `meeting_id` → `meetings.id` (`UNIQUE`, `CASCADE`), JSON `detailed_summary`, `key_points`, `decisions`, `topics`, `chapters` |
+| `meeting_intelligence` | Conversation intelligence container | `meeting_id` → `meetings.id` (`UNIQUE`, `CASCADE`), `transcript_fingerprint`, `timing_precision` |
+| `meeting_topics` | Extracted discussion topics | `intelligence_id` → `meeting_intelligence.id` (`CASCADE`), `UNIQUE(intelligence_id, sequence_number)` |
+| `meeting_chapters` | Chronological meeting chapters | `intelligence_id` → `meeting_intelligence.id` (`CASCADE`), `UNIQUE(intelligence_id, sequence_number)` |
+| `meeting_key_moments` | Categorized key moments | `intelligence_id` → `meeting_intelligence.id` (`CASCADE`), `category` check constraint |
+| `meeting_questions` | Tracked questions & resolutions | `intelligence_id` → `meeting_intelligence.id` (`CASCADE`), `status` (`answered`, `unresolved`, `partially_answered`) |
+| `meeting_speaker_insights` | Deterministic speaker metrics | `intelligence_id` → `meeting_intelligence.id` (`CASCADE`), `UNIQUE(intelligence_id, speaker_name)` |
+| `action_items` | AI-extracted & manual tasks | `meeting_id` → `meetings.id` (`CASCADE`, nullable), `user_id` (`CASCADE`), `assignee_user_id` (`SET NULL`) |
+| `meeting_notes` | Personal Markdown notes | `UNIQUE(meeting_id, user_id)`, cascades from `meetings.id` and `users.id` |
+| `notifications` | In-app alerts & task reminders | `UNIQUE(user_id, dedupe_key)`, cascades from `users.id`, `meetings.id`, `action_items.id` |
+| `notification_preferences` | Per-user alert toggles | `user_id` → `users.id` (`UNIQUE`, `CASCADE`) |
+
+For full column-by-column definitions, indexes, and Alembic migration history, see [`docs/architecture/06-database-architecture.md`](docs/architecture/06-database-architecture.md).
 
 ---
 
