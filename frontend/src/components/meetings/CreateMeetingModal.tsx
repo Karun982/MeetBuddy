@@ -17,6 +17,7 @@ import { ParticipantsInput } from "./ParticipantsInput";
 export type CreateTranscriptMode = "none" | "paste" | "file";
 
 export interface CreateMeetingFormSubmission {
+  existingMeetingId?: string | null;
   metadata: MeetingCreateRequest;
   transcriptMode: CreateTranscriptMode;
   pastedTranscript?: string;
@@ -74,6 +75,7 @@ export function CreateMeetingModal({
   const [transcriptFile, setTranscriptFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [createdMeetingId, setCreatedMeetingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   if (!isOpen) return null;
@@ -88,6 +90,7 @@ export function CreateMeetingModal({
     setPastedFormat("txt");
     setPastedTranscript("");
     setTranscriptFile(null);
+    setCreatedMeetingId(null);
     setError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
@@ -161,6 +164,7 @@ export function CreateMeetingModal({
     setIsSubmitting(true);
     try {
       await onCreate({
+        existingMeetingId: createdMeetingId,
         metadata: {
           title: trimmedTitle,
           description: description.trim() || null,
@@ -177,6 +181,10 @@ export function CreateMeetingModal({
       resetForm();
       onClose();
     } catch (err) {
+      const partialId = (err as { createdMeetingId?: string } | null)?.createdMeetingId;
+      if (partialId) {
+        setCreatedMeetingId(partialId);
+      }
       setError(
         err instanceof Error
           ? err.message

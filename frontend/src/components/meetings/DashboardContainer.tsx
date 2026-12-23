@@ -167,9 +167,14 @@ export function DashboardContainer({
   const handleCreateMeeting = async (
     submission: CreateMeetingFormSubmission
   ) => {
-    const createdMeeting = await withFreshToken((token) =>
-      createMeetingRecord(submission.metadata, token)
-    );
+    const meetingId = submission.existingMeetingId
+      ? submission.existingMeetingId
+      : (
+          await withFreshToken((token) =>
+            createMeetingRecord(submission.metadata, token)
+          )
+        ).id;
+    const meetingTitle = submission.metadata.title;
 
     if (
       submission.transcriptMode === "paste" &&
@@ -179,7 +184,7 @@ export function DashboardContainer({
       try {
         await withFreshToken((token) =>
           importPastedTranscript(
-            createdMeeting.id,
+            meetingId,
             {
               text: submission.pastedTranscript ?? "",
               format: submission.pastedFormat ?? "txt",
@@ -188,20 +193,21 @@ export function DashboardContainer({
           )
         );
       } catch (err) {
-        await reloadCurrentView();
         const reason =
           err instanceof Error ? err.message : "Transcript import failed.";
         toast.warning(
           "Meeting created, transcript failed",
           reason
         );
-        throw new Error(
-          `Meeting "${createdMeeting.title}" was created, but importing the transcript failed: ${reason}`
-        );
+        const partialError = new Error(
+          `Meeting "${meetingTitle}" was created, but importing the transcript failed: ${reason}`
+        ) as Error & { createdMeetingId?: string };
+        partialError.createdMeetingId = meetingId;
+        throw partialError;
       }
       toast.success(
         "Meeting & transcript saved",
-        `"${createdMeeting.title}" is ready for AI summary and action items.`
+        `"${meetingTitle}" is ready for AI summary and action items.`
       );
     } else if (
       submission.transcriptMode === "file" &&
@@ -210,31 +216,32 @@ export function DashboardContainer({
       try {
         await withFreshToken((token) =>
           uploadTranscriptFile(
-            createdMeeting.id,
+            meetingId,
             submission.transcriptFile as File,
             token
           )
         );
       } catch (err) {
-        await reloadCurrentView();
         const reason =
           err instanceof Error ? err.message : "Transcript upload failed.";
         toast.warning(
           "Meeting created, transcript upload failed",
           reason
         );
-        throw new Error(
-          `Meeting "${createdMeeting.title}" was created, but uploading the transcript file failed: ${reason}`
-        );
+        const partialError = new Error(
+          `Meeting "${meetingTitle}" was created, but uploading the transcript file failed: ${reason}`
+        ) as Error & { createdMeetingId?: string };
+        partialError.createdMeetingId = meetingId;
+        throw partialError;
       }
       toast.success(
         "Meeting & transcript uploaded",
-        `"${createdMeeting.title}" is ready to review.`
+        `"${meetingTitle}" is ready to review.`
       );
     } else {
       toast.success(
         "Meeting created",
-        `"${createdMeeting.title}" has been added to your library.`
+        `"${meetingTitle}" has been added to your library.`
       );
     }
 
