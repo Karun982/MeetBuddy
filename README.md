@@ -13,7 +13,7 @@
   <img alt="Next.js" src="https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white" />
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" />
   <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11--3.13-3776AB?logo=python&logoColor=white" />
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" />
   <img alt="Gemini" src="https://img.shields.io/badge/Gemini-3.5%20Flash--Lite-4285F4?logo=googlegemini&logoColor=white" />
 </p>
@@ -285,7 +285,7 @@ For full column-by-column definitions, indexes, and Alembic migration history, s
 | Layer | Technologies |
 | :--- | :--- |
 | **Frontend** | Next.js 15 (App Router), React, TypeScript, Tailwind CSS, Lucide Icons |
-| **Backend** | Python 3.11+, FastAPI, Uvicorn, Pydantic and Pydantic Settings, `python-multipart`, `httpx` |
+| **Backend** | Python 3.11–3.13, FastAPI, Uvicorn, Pydantic and Pydantic Settings, `python-multipart`, `httpx` |
 | **Speech-to-Text and Bot** | Groq Whisper (`whisper-large-v3-turbo`), AssemblyAI (`universal-2`), Attendee Bot API, FFmpeg |
 | **AI Intelligence** | Google Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) via `google-genai` |
 | **Authentication** | `bcrypt` (rounds=12), `PyJWT` (HS256), `HttpOnly` refresh cookies with SHA-256 token rotation |
@@ -299,7 +299,7 @@ For full column-by-column definitions, indexes, and Alembic migration history, s
 ### Prerequisites
 
 - **Node.js** `22+` and npm
-- **Python** `3.11+` with `pip` and `venv`
+- **Python** `3.11–3.13` with `pip` and `venv`
 - **FFmpeg** (`brew install ffmpeg`, `sudo apt install ffmpeg` or `winget install Gyan.FFmpeg`)
 - **Git**
 
@@ -308,7 +308,7 @@ For full column-by-column definitions, indexes, and Alembic migration history, s
 ```bash
 git clone https://github.com/Karun982/MeetBuddy.git
 cd MeetBuddy/backend
-python3 -m venv venv
+python3.11 -m venv venv
 source venv/bin/activate        # Windows (PowerShell): .\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 cp .env.example .env
