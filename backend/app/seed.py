@@ -10,6 +10,7 @@ Usage (from inside `backend/` after `alembic upgrade head`):
     python -m app.seed --email custom@example.com --name "Alex Rivera"
 """
 
+import app.main
 import argparse
 from datetime import date, datetime, timedelta, timezone
 import os
