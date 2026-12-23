@@ -122,7 +122,21 @@ export function NotificationBell({ onNavigate }: NotificationBellProps) {
       }
     }, 45_000);
 
-    return () => window.clearInterval(intervalId);
+    const handleNotificationsChanged = () => {
+      void loadNotifications({ syncReminders: false });
+    };
+    window.addEventListener(
+      "meetbuddy:notifications-changed",
+      handleNotificationsChanged
+    );
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener(
+        "meetbuddy:notifications-changed",
+        handleNotificationsChanged
+      );
+    };
   }, [isAuthenticated, loadNotifications]);
 
   useEffect(() => {

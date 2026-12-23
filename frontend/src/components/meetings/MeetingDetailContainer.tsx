@@ -980,6 +980,9 @@ export function MeetingDetailContainer({
 
   const handleDeleteMeeting = async (target: Meeting) => {
     await withFreshToken((token) => deleteMeetingRecord(target.id, token));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("meetbuddy:notifications-changed"));
+    }
     toast.success(
       "Meeting deleted",
       `"${target.title}" was permanently removed.`
