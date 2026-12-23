@@ -264,9 +264,19 @@ def parse_vtt_transcript(raw_text: str) -> ParsedTranscript:
         )
 
     blocks = re.split(r"\n{2,}", normalized_text)
+    # Strip the `WEBVTT` header line from the first block instead of discarding
+    # the entire first block (which loses cues when only one newline follows `WEBVTT`).
+    first_block_lines = blocks[0].split("\n")
+    if first_block_lines and first_block_lines[0].strip().upper().startswith("WEBVTT"):
+        remaining = "\n".join(first_block_lines[1:]).strip()
+        if remaining:
+            blocks[0] = remaining
+        else:
+            blocks = blocks[1:]
+
     segments: List[ParsedTranscriptSegment] = []
 
-    for block in blocks[1:]:
+    for block in blocks:
         block_lines = [line.strip() for line in block.split("\n") if line.strip()]
         if not block_lines:
             continue
@@ -276,48 +286,49 @@ def parse_vtt_transcript(raw_text: str) -> ParsedTranscript:
         if upper_first.startswith(("NOTE", "STYLE", "REGION")):
             continue
 
-        timing_idx = -1
-        timing_match = None
-        for idx, line in enumerate(block_lines):
-            candidate = VTT_CUE_TIMING_RE.match(line)
-            if candidate:
-                timing_idx = idx
-                timing_match = candidate
-                break
-
-        if timing_match is None or timing_idx < 0:
+        # Support one or more cues in a block (even if blank lines between cues are missing)
+        timing_indices = [
+            idx for idx, line in enumerate(block_lines) if VTT_CUE_TIMING_RE.match(line)
+        ]
+        if not timing_indices:
             continue
 
-        start_time = parse_timestamp_to_seconds(timing_match.group(1))
-        end_time = parse_timestamp_to_seconds(timing_match.group(2))
-        cue_text_lines = block_lines[timing_idx + 1 :]
-        if not cue_text_lines:
-            continue
-
-        raw_cue_text = " ".join(cue_text_lines).strip()
-        speaker_label: Optional[str] = None
-
-        voice_match = VTT_VOICE_TAG_RE.match(raw_cue_text)
-        if voice_match:
-            speaker_label = voice_match.group(1)
-            raw_cue_text = voice_match.group(2)
-
-        cleaned_text = HTML_TAG_RE.sub("", raw_cue_text).strip()
-        if speaker_label is None:
-            speaker_match = SPEAKER_PREFIX_RE.match(cleaned_text)
-            if speaker_match:
-                speaker_label = speaker_match.group(1)
-                cleaned_text = speaker_match.group(2)
-
-        if cleaned_text:
-            segments.append(
-                ParsedTranscriptSegment(
-                    text=cleaned_text,
-                    speaker_label=speaker_label,
-                    start_time=start_time,
-                    end_time=end_time,
-                )
+        for pos, timing_idx in enumerate(timing_indices):
+            timing_match = VTT_CUE_TIMING_RE.match(block_lines[timing_idx])
+            assert timing_match is not None
+            next_timing_idx = (
+                timing_indices[pos + 1] if pos + 1 < len(timing_indices) else len(block_lines)
             )
+            start_time = parse_timestamp_to_seconds(timing_match.group(1))
+            end_time = parse_timestamp_to_seconds(timing_match.group(2))
+            cue_text_lines = block_lines[timing_idx + 1 : next_timing_idx]
+            if not cue_text_lines:
+                continue
+
+            raw_cue_text = " ".join(cue_text_lines).strip()
+            speaker_label: Optional[str] = None
+
+            voice_match = VTT_VOICE_TAG_RE.match(raw_cue_text)
+            if voice_match:
+                speaker_label = voice_match.group(1)
+                raw_cue_text = voice_match.group(2)
+
+            cleaned_text = HTML_TAG_RE.sub("", raw_cue_text).strip()
+            if speaker_label is None:
+                speaker_match = SPEAKER_PREFIX_RE.match(cleaned_text)
+                if speaker_match:
+                    speaker_label = speaker_match.group(1)
+                    cleaned_text = speaker_match.group(2)
+
+            if cleaned_text:
+                segments.append(
+                    ParsedTranscriptSegment(
+                        text=cleaned_text,
+                        speaker_label=speaker_label,
+                        start_time=start_time,
+                        end_time=end_time,
+                    )
+                )
 
     if not segments:
         raise TranscriptParseError(
@@ -400,7 +411,7 @@ def parse_json_transcript(raw_text: str) -> ParsedTranscript:
     if isinstance(payload, list):
         raw_items = payload
     elif isinstance(payload, dict):
-        for list_key in ("segments", "utterances", "entries", "items", "results"):
+        for list_key in ("segments", "utterances", "entries", "items", "results", "cues", "messages"):
             if isinstance(payload.get(list_key), list):
                 raw_items = payload[list_key]
                 break

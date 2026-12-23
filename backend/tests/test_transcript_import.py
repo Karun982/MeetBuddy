@@ -91,6 +91,22 @@ def test_parse_vtt_with_voice_tags_and_prefixes() -> None:
     assert parsed.duration == 12.0
 
 
+def test_parse_vtt_single_newline_after_header() -> None:
+    raw = (
+        "WEBVTT\n"
+        "00:00:53.000 --> 00:01:01.000\n"
+        "<v Sam>Yes, I will run the tests and share the report by then.\n\n"
+        "00:01:02.000 --> 00:01:10.000\n"
+        "<v Alex>Perfect. We will meet again next Monday to check progress.\n"
+    )
+    parsed = parse_vtt_transcript(raw)
+    assert len(parsed.segments) == 2
+    assert parsed.segments[0].speaker_label == "Sam"
+    assert parsed.segments[0].start_time == 53.0
+    assert parsed.segments[1].speaker_label == "Alex"
+    assert parsed.segments[1].start_time == 62.0
+
+
 def test_parse_vtt_rejects_missing_header_and_empty_cues() -> None:
     with pytest.raises(TranscriptParseError) as exc_header:
         parse_vtt_transcript("00:00:01.000 --> 00:00:03.000\nHello")
