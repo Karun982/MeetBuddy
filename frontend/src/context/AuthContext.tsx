@@ -47,6 +47,7 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 const SESSION_TOKEN_KEY = "meetbuddy_session_access_token";
+const SESSION_USER_KEY = "meetbuddy_session_user";
 
 function readSessionToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -57,13 +58,28 @@ function readSessionToken(): string | null {
   }
 }
 
-function writeSessionToken(token: string | null): void {
+function readSessionUser(): UserProfile | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = window.sessionStorage.getItem(SESSION_USER_KEY);
+    return raw ? (JSON.parse(raw) as UserProfile) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeSessionAuth(token: string | null, profile: UserProfile | null): void {
   if (typeof window === "undefined") return;
   try {
     if (token) {
       window.sessionStorage.setItem(SESSION_TOKEN_KEY, token);
     } else {
       window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    }
+    if (profile) {
+      window.sessionStorage.setItem(SESSION_USER_KEY, JSON.stringify(profile));
+    } else {
+      window.sessionStorage.removeItem(SESSION_USER_KEY);
     }
   } catch {
     // Ignore storage access errors in restricted browsing modes
@@ -88,7 +104,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const clearAuthState = useCallback(() => {
     setAccessToken(null);
     setUser(null);
-    writeSessionToken(null);
+    writeSessionAuth(null, null);
   }, []);
 
   const refreshSession = useCallback(async (): Promise<string | null> => {
@@ -101,7 +117,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         const refreshed = await refreshAccessToken();
         setAccessToken(refreshed.access_token);
         setUser(refreshed.user);
-        writeSessionToken(refreshed.access_token);
+        writeSessionAuth(refreshed.access_token, refreshed.user);
         return refreshed.access_token;
       } catch {
         // Fallback for browsers that block cross-site HttpOnly cookies (e.g. Safari/Brave/Incognito):
@@ -112,9 +128,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const profile = await fetchCurrentUser(fallbackToken);
             setAccessToken(fallbackToken);
             setUser(profile);
+            writeSessionAuth(fallbackToken, profile);
             return fallbackToken;
-          } catch {
-            // Fall through and clear stale session
+          } catch (err) {
+            const isUnauthorized =
+              err instanceof ApiRequestError && err.statusCode === 401;
+            const cachedUser = readSessionUser();
+            if (!isUnauthorized && cachedUser) {
+              // Keep session during transient Render cold-start/network errors
+              setAccessToken(fallbackToken);
+              setUser(cachedUser);
+              return fallbackToken;
+            }
           }
         }
         clearAuthState();
@@ -147,7 +172,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const session = await loginAccount(payload);
     setAccessToken(session.access_token);
     setUser(session.user);
-    writeSessionToken(session.access_token);
+    writeSessionAuth(session.access_token, session.user);
     return session.user;
   }, []);
 
